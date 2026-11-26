@@ -40,7 +40,6 @@ const older: GalleryPhoto[] = [
     ['Switchboard Upgrade', 'residential_switchboard_upgrade_1', 'Switchboards'],
     ['Shed Lighting', 'shed_lighting', 'Lighting, power & more'],
     ['Bathroom Renovation', 'bathroom_renovation', 'Renovations'],
-    ['CCTV Installation', 'cctv_installation', 'Lighting, power & more'],
     ['EV Charger Installation', 'commercial_ev_charger', 'EV chargers'],
     ['Commercial TV Ceiling Mount', 'commercial_tv_wall_mount', 'Lighting, power & more'],
     ['Medical Examination Lighting', 'medical_examination_lighting_2', 'Lighting, power & more'],

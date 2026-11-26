@@ -228,7 +228,7 @@ export const lightingGuides: BlogPost[] = [
 
             <h3>Dusk-to-Dawn, Sensor or Smart</h3>
             <p>A <strong>dusk-to-dawn</strong> fitting uses a photocell and stays on all night. Good for a front entry or a street number where you want constant low light, and with a small LED fitting the running cost is modest. A <strong>sensor</strong> light is off until something approaches, so it startles rather than illuminates, and it's the better choice for side paths, back yards and anywhere you only need light when you're there. Many fittings combine the two: a low glow all night, full brightness on movement.</p>
-            <p><strong>Smart</strong> outdoor lights add schedules, phone control and camera integration. They're worth having where you want the lights on a timer when you're away, or to come on with the driveway camera, but they still need a sensible wired install and most still work best with a PIR doing the local detection.</p>
+            <p><strong>Smart</strong> outdoor lights add schedules, phone control and video doorbell integration. They're worth having where you want the lights on a timer when you're away, or to come on with the video doorbell, but they still need a sensible wired install and most still work best with a PIR doing the local detection.</p>
 
             <h3>LED Floodlights and Glare</h3>
             <p>LED floodlights are bright for their size and the mistake is to buy the biggest one. A huge floodlight aimed at eye height blinds the person approaching and lights nothing useful behind them. Aim lights downward at the ground you want to see, use the lowest output that does the job, and consider two smaller fittings rather than one big one. From the neighbour's side, walk across at night and look back at your house. If you can see the LED chips directly, the light is aimed too high, and that's the spill the EPA uses as its example of light nuisance.</p>
@@ -260,7 +260,7 @@ export const lightingGuides: BlogPost[] = [
             },
             {
                 question: 'Will a PIR sensor work through glass or a window?',
-                answer: 'No. Ordinary window glass blocks the infrared wavelengths a PIR detects, so a sensor mounted inside looking out through a window won\'t see people outside, and an outdoor sensor won\'t pick up movement behind glass either. The same goes for most clear plastics. If you want to cover an area on the other side of a window, the sensor has to be mounted outside, or you need a different detection type such as a camera with motion detection.',
+                answer: 'No. Ordinary window glass blocks the infrared wavelengths a PIR detects, so a sensor mounted inside looking out through a window won\'t see people outside, and an outdoor sensor won\'t pick up movement behind glass either. The same goes for most clear plastics. If you want to cover an area on the other side of a window, the sensor has to be mounted outside, or you need a different type of detector.',
             },
         ],
         cta: {

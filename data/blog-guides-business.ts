@@ -220,7 +220,7 @@ export const businessGuides: BlogPost[] = [
             <p>Electrical work has to be done by appropriately licensed or registered people. If it involves opening a switchboard, touching fixed wiring, or changing something that's connected to the installation, it's an electrician's job.</p>
             <ul>
                 <li>Anything in or behind the switchboard, including adding or changing breakers and RCDs</li>
-                <li>New or moved powerpoints, light fittings, fixed appliances, signage and data or security power supplies</li>
+                <li>New or moved powerpoints, light fittings, fixed appliances, signage and data power supplies</li>
                 <li>Trip-time testing of RCDs and testing of the fixed installation (AS/NZS 3017)</li>
                 <li>Repeated tripping with no obvious cause, or a circuit that has to be reset again and again</li>
                 <li>Warm or discoloured switchboard parts, buzzing, or burn marks. A <a href="/thermal-imaging-adelaide/">thermal imaging scan</a> shows loose connections that are heating under load without shutting anything down</li>

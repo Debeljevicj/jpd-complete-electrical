@@ -14,7 +14,11 @@ const lines = readFileSync(join(root, 'public', '_redirects'), 'utf8')
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith('#'));
-const rules = lines.map((l) => l.split(/\s+/));
+const all = lines.map((l) => l.split(/\s+/));
+// An article taken off the site keeps its old address working by forwarding it.
+// Those are permanent and carry no UTM tags, so they are checked on their own.
+const retired = all.filter(([from]) => from.startsWith('/blog/'));
+const rules = all.filter(([from]) => !from.startsWith('/blog/'));
 
 test('every line is a path, a destination and a temporary redirect', () => {
     assert.ok(rules.length > 0);
@@ -50,5 +54,18 @@ test('no short link hides a real page', () => {
         const name = from.replace(/\//g, '');
         assert.ok(!existsSync(join(root, 'app', name)), `/${name} is a page in app/`);
         assert.ok(!existsSync(join(root, 'public', name)), `/${name} is a file in public/`);
+    }
+});
+
+test('a retired article forwards for good to a page that exists, with and without its slash', () => {
+    const map = new Map(retired.map(([from, to]) => [from, to]));
+    for (const r of retired) {
+        assert.equal(r.length, 3, `three fields: ${r.join(' ')}`);
+        const [from, to, status] = r;
+        assert.match(from, /^\/blog\/[a-z0-9-]+\/?$/, `an article path: ${from}`);
+        assert.equal(status, '301', `permanent: ${from}`);
+        assert.ok(existsSync(join(root, 'app', to.replace(/\//g, ''))), `${to} is a page in app/`);
+        const twin = from.endsWith('/') ? from.slice(0, -1) : `${from}/`;
+        assert.equal(map.get(twin), to, `${twin} matches ${from}`);
     }
 });

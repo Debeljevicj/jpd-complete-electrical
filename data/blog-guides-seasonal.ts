@@ -217,7 +217,7 @@ export const seasonalGuides: BlogPost[] = [
             <h3>What Gets Damaged, and What Usually Doesn't</h3>
             <ul>
                 <li><strong>Most at risk:</strong> anything connected to two services at once. The TV on power and antenna, the modem on power and the NBN line, the solar inverter on power and the DC from the roof. The surge comes in one path and finds earth through the other, with the electronics in between.</li>
-                <li><strong>Commonly lost:</strong> garage door openers, security system panels, smart appliances, computers, induction cooktops and ovens with electronic controls, pool chlorinators and controllers, ducted air conditioning control boards.</li>
+                <li><strong>Commonly lost:</strong> garage door openers, smart appliances, computers, induction cooktops and ovens with electronic controls, pool chlorinators and controllers, ducted air conditioning control boards.</li>
                 <li><strong>Usually fine:</strong> simple resistive loads like kettles, old heaters, incandescent lights, and anything with a mechanical switch and no electronics.</li>
             </ul>
             <p>Surge damage isn't always immediate either. A board weakened by one spike can fail weeks later, so a run of unrelated appliance failures after a storm is worth mentioning when you ring about any of them.</p>

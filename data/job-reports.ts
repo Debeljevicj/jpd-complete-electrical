@@ -476,9 +476,9 @@ export const jobReports: JobReport[] = [
         title: 'Pergola Battens, a Dead Floodlight and a Garage Light Put Back in Craigmore',
         seoTitle: 'Outdoor LED Light Replacement, Craigmore | JPD',
         metaDescription:
-            'Old pergola fluorescents swapped for LED battens, a failed halogen floodlight replaced with LED, and a garage camera taken off its light point in Craigmore.',
+            'Old pergola fluorescents swapped for LED battens, a failed halogen floodlight replaced with LED, and a Ring camera taken off the garage light point in Craigmore.',
         excerpt:
-            'Three outdoor lights that had stopped pulling their weight: two old pergola fluorescents, a dead halogen floodlight, and a garage light point a camera had taken over.',
+            'Three outdoor lights that had stopped pulling their weight: two old pergola fluorescents, a dead halogen floodlight, and a garage light point a Ring camera had taken over.',
         date: '2026-11-03',
         author: 'Justin',
         category: 'Recent Work',
@@ -530,8 +530,8 @@ export const jobReports: JobReport[] = [
                 src: '/images/garage_ring_camera_before_craigmore.webp',
                 id: 'garagebefore',
                 focus: 'top',
-                alt: 'Open garage with a small security camera fitted to the ceiling light point',
-                caption: 'Before. A camera fitted on the garage ceiling light point, and no light.',
+                alt: 'Open garage with a Ring camera fitted to the ceiling light point',
+                caption: 'Before. A Ring camera fitted on the garage ceiling light point, and no light.',
             },
             {
                 src: '/images/garage_led_batten_craigmore.webp',
@@ -542,7 +542,7 @@ export const jobReports: JobReport[] = [
             },
         ],
         services: ['downlight-installation-adelaide'],
-        related: ['outdoor-feature-lighting-redwood-park', 'ceiling-fans-pergola-ridgehaven', 'security-camera-install-golden-grove'],
+        related: ['outdoor-feature-lighting-redwood-park', 'ceiling-fans-pergola-ridgehaven'],
         content: `
             <h3>Why This Matters to You</h3>
             <p>Outdoor lights are the ones nobody looks after. A dim fluorescent under the pergola or a floodlight that's quietly stopped working gets put up with for years, because it's still daylight when you notice it. Then it's dark, the kids are in the play area and the yard light doesn't come on.</p>
@@ -561,11 +561,10 @@ export const jobReports: JobReport[] = [
             [[photo:wiring]]
             <p>If you're thinking about a sensor on an outdoor light at the same time, there's a guide to <a href="/blog/outdoor-sensor-security-lights-adelaide/">outdoor sensor and security lights</a>.</p>
 
-            <h3>A Garage Light Taken Over by a Camera</h3>
-            <p>In the garage, a security camera had been fitted to the ceiling light point, so the camera had power but the garage had no light. The camera came off and an LED batten went back on the existing point and switch, so the garage is lit the way it was before.</p>
+            <h3>A Garage Light Taken Over by a Ring Camera</h3>
+            <p>In the garage, a Ring camera had been fitted to the ceiling light point, so the camera had power but the garage had no light. The camera came off and an LED batten went back on the existing point and switch, so the garage is lit the way it was before.</p>
             [[photo:garagebefore]]
             [[photo:garageafter]]
-            <p>A camera and a light can both have power. It just needs planning, as we did for <a href="/blog/security-camera-install-golden-grove/">a security camera install in Golden Grove</a>.</p>
 
             <h3>More Outdoor Lighting Work</h3>
             <p>Outdoor areas are where a bit of thought about lighting pays off. We've done <a href="/blog/outdoor-feature-lighting-redwood-park/">outdoor feature lighting in Redwood Park</a> and <a href="/blog/ceiling-fans-pergola-ridgehaven/">ceiling fans under a pergola in Ridgehaven</a>, and a <a href="/blog/front-light-faulty-diy-wiring-modbury-heights/">front light in Modbury Heights</a> that turned out to be faulty DIY wiring. Our <a href="/downlight-installation-adelaide/">LED lighting</a> page covers the rest of what we install.</p>
@@ -573,8 +572,8 @@ export const jobReports: JobReport[] = [
         `,
         faqs: [
             {
-                question: 'Can a security camera be wired into an existing light point?',
-                answer: 'Some cameras are made to be, but then the camera takes over that point and the light that was there is gone, and the switch now turns the camera off. If you want both a camera and the light, the camera needs its own power, usually from a nearby powerpoint or a dedicated supply run to where it mounts. It\'s worth planning before the camera goes up, so the area doesn\'t end up dark.',
+                question: 'Can a Ring camera be wired into an existing light point?',
+                answer: 'Some Ring-style cameras are made to be, but then the camera takes over that point and the light that was there is gone, and the switch now turns the camera off. If you want both a camera and the light, the camera needs its own power, usually from a nearby powerpoint or a dedicated supply run to where it mounts. It\'s worth planning before the camera goes up, so the area doesn\'t end up dark.',
             },
             {
                 question: 'Why did my halogen floodlight stop working?',
@@ -2549,82 +2548,6 @@ export const jobReports: JobReport[] = [
             description:
                 'Heating, lighting and power for an outdoor space, sized properly and on circuits that can carry it. JPD Complete Electrical covers Golden Grove, Greenwith and the north-eastern suburbs.',
             linkText: 'Get an Outdoor Heating Quote',
-            href: '/contact',
-        },
-    },
-    {
-        slug: 'security-camera-install-golden-grove',
-        title: 'Security Camera Install in Golden Grove',
-        metaDescription:
-            'Seven security cameras installed for full coverage at a Golden Grove business, in a solid brick building with no wall cavities to run cable in.',
-        excerpt:
-            'Seven cameras covering a commercial premises in solid brick, where there are no wall cavities to hide a single cable in.',
-        date: '2026-08-15',
-        author: 'Justin',
-        category: 'Recent Work',
-        image: '/images/security_cameras_eaves_golden_grove.webp',
-        gallery: [
-            {
-                src: '/images/security_cameras_bracket_golden_grove.webp',
-                alt: 'Two security cameras on a bracket under the eaves of a Golden Grove property',
-                caption:
-                    'Two cameras on one bracket covering different approaches, mounted high enough to be out of reach.',
-            },
-        ],
-        services: ['powerpoint-installation-adelaide'],
-        suburb: 'electrician-golden-grove',
-        content: `
-            <h3>Why This Matters to You</h3>
-            <p>Most camera systems are sold on the cameras. The number of megapixels, the night vision range, the app. In practice the thing that decides whether an install looks professional or looks like an afterthought is the cabling, and that's decided by the building rather than the kit.</p>
-            <p>This job was for a business in Golden Grove. Seven cameras for full coverage around the premises, in a solid brick building, which meant there were no wall cavities to run anything in.</p>
-
-            <h3 id="solid-brick">No Cavity Means No Easy Route</h3>
-            <p>In a brick veneer building there's a cavity behind the internal lining, so a cable can be dropped down a wall and come out where you want it with nothing showing. Solid brick doesn't give you that. There's no gap to work in.</p>
-            <p>So every run has to be planned rather than improvised. That means working through the roof space where possible, out through the eaves, and using surface conduit where there's genuinely no other option, run along lines that already exist on the building so it reads as deliberate rather than added. The difference between a tidy install and an ugly one is almost entirely in these decisions, and they're much easier to get right before the first hole is drilled than after.</p>
-            <p>It also takes longer, which is worth knowing when you're comparing quotes. A cheaper quote on a solid brick building often means cable stapled across the brickwork by the shortest route.</p>
-
-            <h3 id="commercial">What's Different About a Business</h3>
-            <p>Cameras on a commercial site are doing a different job to cameras on a house. Nobody is there overnight, which is when most of what you want recorded happens, so coverage of the approaches and anywhere stock or vehicles sit matters more than coverage of the building itself.</p>
-            <p>There's usually more to cover, too. A business tends to have multiple entry points, a yard, a loading area and a car park rather than a front and back door, which is how a job gets to seven cameras rather than three. And because the footage may end up being used for an insurance claim or shown to police, image quality at the points that matter is worth more than camera count spread thinly.</p>
-            <p>Worth thinking through before install: who needs to be able to view it, from where, and whether that's only on site or from a phone as well. That decision changes what the recorder needs to be connected to.</p>
-
-            <h3 id="coverage">Seven Cameras, and Where They Point</h3>
-            <p>Full coverage doesn't mean a camera on every wall. It means the approaches are covered and the views overlap enough that there's no blind gap between them, particularly at the points where somebody would actually come onto the property.</p>
-            <p>Height matters in two directions. High enough that nobody can reach up and turn a camera away, but not so high that everything you record is the top of a head. A camera at second-storey height gives you excellent footage of somebody's shoulders and nothing you could identify them by.</p>
-            <p>Direction matters too, and not just for image quality. A camera aimed into the afternoon sun will give you a silhouette for two hours a day. And it's worth being considerate about where the field of view lands, because a camera that takes in a good portion of the neighbour's back yard tends to become a conversation you didn't want to have. Point them at your own property and the system does its job without creating a second problem.</p>
-
-            <h3 id="power">The Recorder Needs Power and Somewhere to Live</h3>
-            <p>The cameras themselves typically take power and data down the same cable, which keeps the outdoor side simple. The recorder is the part people don't plan for.</p>
-            <p>It needs a <a href="/powerpoint-installation-adelaide/">supply</a>, it needs somewhere ventilated because it runs continuously and generates heat, and it needs to be somewhere reasonably secure. A recorder sitting in an obvious spot inside the front door is the first thing taken, along with everything it recorded.</p>
-            <p>Worth thinking about too: if the power goes off, the recording stops. If that matters to you, the recorder wants to be on a small uninterruptible supply so a brief outage, or somebody deliberately killing the power, doesn't create a gap.</p>
-
-            <h3>If You're Getting Cameras Installed</h3>
-            <p>Walk the site first and decide what you actually want to see. Approaches, entry points, and anywhere a vehicle, stock or equipment is left. That list drives the camera count, and the camera count drives the cabling, which is where the work actually is.</p>
-            <p>Then find out what your walls are. If the building is solid brick, expect the cabling to be a bigger part of the job than the cameras, and get someone who will tell you where the conduit is going to run before they start rather than after. We do this work for homes and small commercial sites across the north-east, and there's more on what we cover locally on our <a href="/electrician-golden-grove/">Golden Grove electrician</a> page.</p>
-        `,
-        faqs: [
-            {
-                question: 'Can my business security cameras record audio in South Australia?',
-                answer: 'Usually you should switch the audio off. Under the Surveillance Devices Act 2016 (SA), it\'s an offence to use a device to record a private conversation without the consent of all the principal parties, with narrow exceptions such as protecting your lawful interests. Plenty of cameras ship with the microphone switched on, so it\'s worth checking the settings after install rather than assuming the system is video only.',
-            },
-            {
-                question: 'Do I need to tell staff there are cameras at my workplace in SA?',
-                answer: 'It\'s strongly advised. The Law Handbook\'s guidance is that South Australian workplaces should either have a clear surveillance policy available to all employees or get their consent before using surveillance devices, to stay on the right side of the Surveillance Devices Act 2016. Without that, relying on footage in a disciplinary matter can run into evidence problems. Visible cameras help too, because a camera people know about deters as well as records.',
-            },
-            {
-                question: 'How long do security camera recorders keep footage?',
-                answer: 'It depends on the hard drive size, how many cameras there are, the resolution, and whether they record continuously or only on motion. A recorder keeps writing until the drive is full, then records over the oldest footage, so one system might hold weeks and another only days. Check the retention when it\'s set up, and if something happens, export the footage straight away before it\'s overwritten.',
-            },
-            {
-                question: 'Are wired security cameras better than wi-fi cameras for a business?',
-                answer: 'For a business, usually yes. Wired PoE cameras take power and data down one cable, so there\'s no battery to charge and no relying on a wi-fi signal reaching the far corner of a yard or car park. They\'re also less affected by interference or the router dropping out. Wi-fi cameras are quicker to fit and suit a spot where cable genuinely can\'t go, but across a multi-camera commercial site cabled is more reliable.',
-            },
-        ],
-        cta: {
-            heading: 'Thinking About Cameras?',
-            description:
-                'Home or business, the cabling is the part that decides how it looks and how long it lasts. JPD Complete Electrical covers Golden Grove and the north-eastern suburbs.',
-            linkText: 'Get a Security Camera Quote',
             href: '/contact',
         },
     },

@@ -365,7 +365,7 @@ export default function BlogPostPage({ params }: Props) {
                 <div className="mt-10 pt-6 border-t border-gray-100 space-y-2">
                     {job ? (
                         <>
-                            {/* Not every job maps to a service page. Security cameras, outdoor
+                            {/* Not every job maps to a service page. Outdoor
                                 heating and TV wall mounting have no page of their own, and an
                                 empty list here rendered a dangling "Services on this job:". */}
                             {job.services.filter((s) => serviceBySlug[s]).length > 0 && (
