@@ -6,7 +6,7 @@ import TrustBadges from '@/components/TrustBadges';
 import Accordion from '@/components/Accordion';
 import { faqGroups, allFaqs } from '@/data/faqs';
 import { shareMeta } from '@/lib/share';
-import { jsonLd } from '@/lib/json-ld';
+import JsonLdBlocks from '@/components/JsonLdBlocks';
 
 const SITE = 'https://jpdcompleteelectrical.com.au';
 const PHONE = '0435 006 420';
@@ -47,10 +47,7 @@ export default function FaqPage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: jsonLd([faqSchema, breadcrumbSchema]) }}
-            />
+            <JsonLdBlocks items={[faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
             <section className="bg-navy text-white py-14 md:py-16">

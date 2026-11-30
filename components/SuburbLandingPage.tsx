@@ -11,7 +11,7 @@ import SuburbHeroMap from './SuburbHeroMap';
 import { serviceIndex } from '@/data/services';
 import { suburbs as allSuburbs, suburbSlugByName, type Suburb } from '@/data/suburbs';
 import { jobsForSuburb, jobsNearSuburb } from '@/data/job-reports';
-import { jsonLd } from '@/lib/json-ld';
+import JsonLdBlocks from '@/components/JsonLdBlocks';
 
 const SITE = 'https://jpdcompleteelectrical.com.au';
 const PHONE = '0435 006 420';
@@ -103,10 +103,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: jsonLd([localService, faqSchema, breadcrumbSchema]) }}
-            />
+            <JsonLdBlocks items={[localService, faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
             <section className="bg-navy text-white">

@@ -1,6 +1,6 @@
 import { services } from '@/data/services';
 import { suburbs } from '@/data/suburbs';
-import { jsonLd } from '@/lib/json-ld';
+import JsonLdBlocks from '@/components/JsonLdBlocks';
 
 const SITE = 'https://jpdcompleteelectrical.com.au';
 
@@ -116,10 +116,5 @@ export default function JsonLd() {
         inLanguage: 'en-AU',
     };
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jsonLd([schema, website]) }}
-        />
-    );
+    return <JsonLdBlocks items={[schema, website]} />;
 }

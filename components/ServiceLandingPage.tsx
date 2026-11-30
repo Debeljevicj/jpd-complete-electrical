@@ -13,7 +13,7 @@ import { serviceBySlug, type Service } from '@/data/services';
 import { suburbs } from '@/data/suburbs';
 import { workForService, stripCount } from '@/lib/service-work';
 import { workCategories, jobsForCategory } from '@/lib/recent-work';
-import { jsonLd } from '@/lib/json-ld';
+import JsonLdBlocks from '@/components/JsonLdBlocks';
 
 const SITE = 'https://jpdcompleteelectrical.com.au';
 const PHONE = '0435 006 420';
@@ -71,10 +71,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: jsonLd([serviceSchema, faqSchema, breadcrumbSchema]) }}
-            />
+            <JsonLdBlocks items={[serviceSchema, faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
             <section className="bg-navy text-white py-16 md:py-20">

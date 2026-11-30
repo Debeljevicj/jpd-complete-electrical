@@ -8,7 +8,7 @@ import Accordion from '@/components/Accordion';
 import ServicePhotoGrid from '@/components/ServicePhotoGrid';
 import { suburbs } from '@/data/suburbs';
 import { shareMeta } from '@/lib/share';
-import { jsonLd } from '@/lib/json-ld';
+import JsonLdBlocks from '@/components/JsonLdBlocks';
 
 const SITE = 'https://jpdcompleteelectrical.com.au';
 
@@ -88,10 +88,7 @@ export default function ServiceAreasPage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: jsonLd([areaSchema, faqSchema]) }}
-            />
+            <JsonLdBlocks items={[areaSchema, faqSchema]} />
 
             {/* Hero: the map, and the suburb the visitor picked (components/AreaPicker.tsx) */}
             <section className="bg-navy text-white">
