@@ -1,6 +1,6 @@
 /**
  * The pure half of the reviews refresh: turning what Google's Business Profile
- * API returns into the site's review shape, and merging it into what is already
+ * Reviews API returns into the site's review shape, and merging it into what is already
  * on file. No network and no disk, so test/reviews-merge.test.mjs can drive it.
  */
 
@@ -12,11 +12,9 @@ export const AVATAR_COLOURS = [
     'bg-lime-600', 'bg-yellow-600', 'bg-slate-600', 'bg-zinc-600',
 ];
 
-const STARS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
-
-/** The API sends the rating as a word ("FIVE"). Null when it is missing. */
-export function starsToNumber(starRating) {
-    return STARS[starRating] ?? null;
+/** The rating as a whole number from 1 to 5. Null when it is missing or odd. */
+export function cleanRating(starRating) {
+    return Number.isInteger(starRating) && starRating >= 1 && starRating <= 5 ? starRating : null;
 }
 
 /**
@@ -25,7 +23,8 @@ export function starsToNumber(starRating) {
  */
 export function shortName(displayName) {
     const parts = (displayName || '').trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return 'Google user';
+    // Google names an anonymous reviewer "A Google user".
+    if (parts.length === 0 || /^a google user$/i.test(parts.join(' '))) return 'Google user';
     if (parts.length === 1) return parts[0];
     return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}`;
 }
@@ -40,12 +39,12 @@ export function cleanComment(comment) {
     return (m ? m[1] : text).trim();
 }
 
-/** One review from accounts/{a}/locations/{l}/reviews, in the site's terms. */
+/** One review from locations/{l}/reviews, in the site's terms. */
 export function fromBusinessProfile(r) {
     return {
         googleReviewId: r.reviewId || null,
-        author: r.reviewer?.isAnonymous ? 'Google user' : shortName(r.reviewer?.displayName),
-        rating: starsToNumber(r.starRating),
+        author: shortName(r.reviewer?.displayName),
+        rating: cleanRating(r.starRating),
         publishedAt: r.createTime || null,
         content: cleanComment(r.comment),
     };
@@ -63,9 +62,11 @@ export function textKey(content) {
 }
 
 export function isSameReview(existing, incoming) {
-    if (existing.googleReviewId && incoming.googleReviewId) {
-        return existing.googleReviewId === incoming.googleReviewId;
-    }
+    if (existing.googleReviewId && existing.googleReviewId === incoming.googleReviewId) return true;
+    // Two different ids are normally two reviews. Google calls the id encrypted
+    // and does not promise it stays put, so the same person saying the same
+    // thing still counts as one: a changed id must not re-import everything.
+    if (existing.googleReviewId && incoming.googleReviewId && existing.author !== incoming.author) return false;
     // Reviews imported by hand have no API id, so fall back to the text. The
     // body is compared on its opening words because the site's copies were
     // sometimes trimmed with an ellipsis when they were pasted in.

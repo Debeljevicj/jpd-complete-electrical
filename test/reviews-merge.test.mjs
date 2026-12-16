@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    starsToNumber, shortName, cleanComment, fromBusinessProfile, mergeReviews,
+    cleanRating, shortName, cleanComment, fromBusinessProfile, mergeReviews,
 } from '../scripts/reviews-merge.mjs';
 
 const onFile = () => [
@@ -21,17 +21,18 @@ const onFile = () => [
 const apiReview = (over = {}) => ({
     reviewId: 'abc123',
     reviewer: { displayName: 'Daniel Dawson' },
-    starRating: 'FIVE',
+    starRating: 5,
     comment: 'Justin was on time and sorted the switchboard the same day, could not be happier with the whole job from start to finish.',
     createTime: '2026-08-03T04:11:09.123Z',
     ...over,
 });
 
-test('the API rating word becomes a number', () => {
-    assert.equal(starsToNumber('FIVE'), 5);
-    assert.equal(starsToNumber('ONE'), 1);
-    assert.equal(starsToNumber('STAR_RATING_UNSPECIFIED'), null);
-    assert.equal(starsToNumber(undefined), null);
+test('only a whole rating from 1 to 5 counts', () => {
+    assert.equal(cleanRating(5), 5);
+    assert.equal(cleanRating(1), 1);
+    assert.equal(cleanRating(0), null);
+    assert.equal(cleanRating('FIVE'), null);
+    assert.equal(cleanRating(undefined), null);
 });
 
 test('a reviewer is shown as first name and one initial, like the rest of the site', () => {
@@ -47,8 +48,8 @@ test("Google's appended translation is dropped, the English half kept", () => {
     assert.equal(cleanComment(undefined), '');
 });
 
-test('an anonymous reviewer is never named', () => {
-    const r = fromBusinessProfile(apiReview({ reviewer: { displayName: 'Someone Real', isAnonymous: true } }));
+test('an anonymous reviewer reads as a Google user, not "A U"', () => {
+    const r = fromBusinessProfile(apiReview({ reviewer: { displayName: 'A Google user' } }));
     assert.equal(r.author, 'Google user');
 });
 
@@ -96,7 +97,7 @@ test('stars with no words are skipped', () => {
 
 test('a low review is reported, never published by the cron', () => {
     const { added, log } = mergeReviews(onFile(), [fromBusinessProfile(apiReview({
-        reviewId: 'low', reviewer: { displayName: 'Sam Low' }, starRating: 'TWO', comment: 'Turned up late.',
+        reviewId: 'low', reviewer: { displayName: 'Sam Low' }, starRating: 2, comment: 'Turned up late.',
     }))]);
     assert.equal(added, 0);
     assert.ok(log.some((l) => /NOT added, 2 stars: Sam L/.test(l)));
@@ -107,4 +108,16 @@ test('a Google review never matches the Facebook one', () => {
         reviewId: 'fb', reviewer: { displayName: 'Pat Smith' }, comment: 'Great work on the lights.',
     }))]);
     assert.equal(added, 1);
+});
+
+test("a review whose Google id changes is not imported a second time", () => {
+    const first = mergeReviews(onFile(), [fromBusinessProfile(apiReview())]);
+    const again = mergeReviews(first.reviews, [fromBusinessProfile(apiReview({ reviewId: 'different-id' }))]);
+    assert.equal(again.added, 0);
+});
+
+test('two people with the same short review both count', () => {
+    const short = (id, displayName) => fromBusinessProfile(apiReview({ reviewId: id, reviewer: { displayName }, comment: 'Great service.' }));
+    const { added } = mergeReviews(onFile(), [short('a', 'Kim Lee'), short('b', 'Lou Reed')]);
+    assert.equal(added, 2);
 });

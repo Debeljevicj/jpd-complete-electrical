@@ -65,8 +65,11 @@ on that project, enable:
 
 - **My Business Account Management API**
 - **My Business Business Information API**
-- **Google My Business API** (the reviews one; it may only be listed once
-  step 1 is approved)
+- **Business Profile Reviews API** (`businessprofilereviews.googleapis.com`,
+  v1alpha; it replaces the old v4 reviews call)
+
+The project belongs to the business Google account, and the console needs
+2-Step Verification on that account.
 
 **3. Sign in once.** From the business repo, not this one, because that is
 where the OAuth client's id and secret are kept:

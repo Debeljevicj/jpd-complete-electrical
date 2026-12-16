@@ -3,7 +3,7 @@
  * Pulls new Google reviews into data/reviews.json.
  *
  * Runs weekly from .github/workflows/refresh-reviews.yml. Reads the Business
- * Profile API as the profile's owner. The Places API was the first attempt and
+ * Profile Reviews API (v1alpha) as the profile's owner. The Places API was the first attempt and
  * cannot work here: JPD is a service-area listing with its address hidden, and
  * Places does not return those at all. See docs/REVIEWS-AUTOMATION.md.
  *
@@ -16,7 +16,7 @@
  *
  * Needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GBP_REFRESH_TOKEN (a refresh
  * token with the business.manage scope, from the account that owns the
- * profile). GBP_LOCATION ("accounts/123/locations/456") pins the listing; left
+ * profile). GBP_LOCATION ("locations/456") pins the listing; left
  * unset, the script lists what the account can see and uses it if there is
  * exactly one.
  */
@@ -84,7 +84,7 @@ async function findLocation(token) {
             token,
         );
         for (const location of locations) {
-            found.push({ path: `${account.name}/${location.name}`, title: location.title });
+            found.push({ path: location.name, title: location.title });
         }
     }
 
@@ -102,17 +102,17 @@ async function findLocation(token) {
 async function fetchAllReviews(location, token) {
     const all = [];
     let pageToken = '';
-    let summary = {};
+    let total = null;
     do {
         const page = await get(
-            `https://mybusiness.googleapis.com/v4/${location}/reviews?pageSize=50${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`,
+            `https://businessprofilereviews.googleapis.com/v1alpha/${location}/reviews?pageSize=50${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`,
             token,
         );
         all.push(...(page.reviews || []));
-        summary = { averageRating: page.averageRating, totalReviewCount: page.totalReviewCount };
+        total = page.totalSize ?? total;
         pageToken = page.nextPageToken || '';
     } while (pageToken);
-    return { reviews: all, ...summary };
+    return { reviews: all, total };
 }
 
 async function main() {
@@ -123,8 +123,9 @@ async function main() {
     const onFile = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
     const incoming = fetched.reviews.map(fromBusinessProfile);
 
-    console.log(`Google: ${fetched.totalReviewCount ?? incoming.length} reviews, average ${fetched.averageRating ?? '?'}.`);
-    console.log(`Fetched ${incoming.length}; ${onFile.length} already on file.`);
+    console.log(`Google has ${fetched.total ?? '?'} reviews. Fetched ${incoming.length}; ${onFile.length} on file.`);
+    // An empty answer is a wrong account or listing, never a quiet week.
+    if (incoming.length === 0) fail('Google returned no reviews at all. Check GBP_LOCATION and the signed-in account.');
 
     const { reviews, added, upgraded, log } = mergeReviews(onFile, incoming);
     for (const line of log) console.log(`  ${line}`);
