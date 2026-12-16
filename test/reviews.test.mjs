@@ -101,6 +101,7 @@ test('an already-imported review is recognised despite a trimmed body', () => {
     const onFile = reviews.find((r) => r.author === 'Daniel D');
     assert.ok(onFile, 'expected the Daniel D review on file');
     const fromApi = {
+        author: 'Daniel D',
         googleReviewId: 'places/x/reviews/y',
         content: 'Had Justin attend my workplace to find and repair an electrical fault. Not only did he arrive promptly, but he also took the time to clearly explain every step of the process. Exceptional service and I would recommend him to anyone.',
     };

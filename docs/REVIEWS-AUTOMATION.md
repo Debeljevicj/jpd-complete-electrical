@@ -4,12 +4,11 @@ Reviews live in `data/reviews.json`. A GitHub Action pulls new ones from Google
 every Monday morning, commits them, and Cloudflare rebuilds the site from that
 commit. The site stays fully static, so nothing changes for SEO.
 
-## Status, 14 Dec 2026: built, waiting on Google
+## Status, 16 Dec 2026: working
 
-The script now reads the **Business Profile API** as the profile's owner. The
-workflow is **disabled** until the three steps under Setup are done; it failed
-every Monday from August to December and was switched off on 14 Dec to stop
-the failure emails.
+Google approved the API on 16 Dec 2026 (case 7-5795000042828). The script reads
+the **Business Profile Reviews API** as the business account, every Monday. The
+first run added three reviews and put Google's real date on 42 others.
 
 Why not the Places API, which was the first build: JPD is a service-area
 profile with its address hidden, and Places does not return those. Place ID
