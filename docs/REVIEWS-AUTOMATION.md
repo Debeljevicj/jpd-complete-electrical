@@ -79,7 +79,8 @@ cd "C:\Users\Justin\Documents\Claude\Loacl Session 1\thermal-report"
 node --env-file=.env scripts/google-reviews-auth.js
 ```
 
-A browser tab opens. Sign in as the account that owns the Business Profile and
+A browser tab opens. Sign in as the business account (the OAuth app is
+Internal, so a personal Gmail is refused; that account manages the listing) and
 allow it. The script puts `GBP_REFRESH_TOKEN`, `GOOGLE_CLIENT_ID` and
 `GOOGLE_CLIENT_SECRET` into this repo's GitHub secrets, pins the listing as the
 `GBP_LOCATION` variable, and says plainly if Google is still refusing calls.
