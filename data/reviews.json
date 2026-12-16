@@ -1,223 +1,245 @@
 [
   {
-    "id": 43,
-    "author": "Susan E",
+    "id": 45,
+    "author": "Paul A",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-11-13",
-    "precision": "derived",
-    "content": "I completed an online enquiry form on JPD Complete Electrical's website after a google search of electricians in my area. Justin promptly made contact and after providing photos of the work I wanted done gave me a very reasonable quote and booked me in a timely manner. Justin's communication was excellent and he was on time to the appointment we sent. Justin was a friendly young man with great attention to detail. I have no hesitations in recommending him.",
-    "avatarColor": "bg-teal-600",
-    "googleReviewId": null
+    "publishedAt": "2026-11-18T10:23:38.696398Z",
+    "precision": "exact",
+    "content": "I always search reviews but have never left a review before.\nJustin from JPD Complete Electrical was absolutely amazing from start to finish.\nHe did a stack of down lights, two new smoke alarms, an outdoor fan, new front sensor light and 2 x TV's on the wall and plenty more.\nWe were extremely happy with the price, his professionalism and all the work that was done.\nJustin had a new apprentice and was exceptional at coaching and teaching him throughout.\nI 100% recommend Justin and will definately be using him again for any electrical we need.",
+    "avatarColor": "bg-red-600",
+    "googleReviewId": "AbFvOqmdWi5pH-Z96mX_nShm8Eqa_MEqeIXXNVewfZM9szfYpd51uPW0FZMQtU9W9uE8CHEXv9hpbg"
   },
   {
     "id": 42,
     "author": "Stephanie C",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-11-13",
-    "precision": "derived",
+    "publishedAt": "2026-11-13T13:36:19.292675Z",
+    "precision": "exact",
     "content": "I needed a few lights changed on a really high ceiling, and previous enquiries with other sparkies made it sound like a difficult job. However, Justin responded to my enquiry with a can-do attitude!! He was super quick to respond, came exactly on time, and completed the job to a high standard in a short timeframe! I'm so impressed with his professionalism and attention to detail. Thanks so much to Justin and his team for your help!!",
     "avatarColor": "bg-rose-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlcGU8mXrGq65ZxlheOKL0ym8pQo4RT9tlBPUyuX9y771SRKRB3M74UKZr8VionRPSDFaUjdQ"
+  },
+  {
+    "id": 43,
+    "author": "Susan E",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-11-13T07:30:23.572044Z",
+    "precision": "exact",
+    "content": "I completed an online enquiry form on JPD Complete Electrical's website after a google search of electricians in my area. Justin promptly made contact and after providing photos of the work I wanted done gave me a very reasonable quote and booked me in a timely manner. Justin's communication was excellent and he was on time to the appointment we sent. Justin was a friendly young man with great attention to detail. I have no hesitations in recommending him.",
+    "avatarColor": "bg-teal-600",
+    "googleReviewId": "AbFvOqmIbzm0MCIJCEEGasZg7ESdhbOyclqZJgVyRV9sqqfPYFdONYDwaxsVZkrebA-uX41Aiwp7dA"
   },
   {
     "id": 41,
     "author": "Gino D",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-11-13",
-    "precision": "derived",
+    "publishedAt": "2026-11-13T02:38:45.267556Z",
+    "precision": "exact",
     "content": "We use JPD for all electrical works in our workplace. Exceptional service from Justin and team. Always reliable, friendly, consistent and takes time to explain the process. Highly recommend JPD electrical! Thanks guys",
     "avatarColor": "bg-green-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqky9nXVBS1OxoIAGurf0CRKbhNm0D8d2z2E0PInoYSdu390OM6v5hUVkEroEfT_LT6zYg39"
+  },
+  {
+    "id": 44,
+    "author": "Samreet B",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-11-04T11:38:11.786323Z",
+    "precision": "exact",
+    "content": "We had an electrical emergency at around 10 pm when our safety switch tripped and the whole house lost power. We contacted JPD Complete Electrical, and the electrician was incredibly polite, kind and professional. What impressed us most was that he patiently guided us over the phone and helped us resolve the issue without charging us anything. He did it purely out of kindness and humanity, without expecting anything in return. It's rare to find people who are so genuine and willing to help others, especially late at night. We are truly grateful for his kindness and support. Highly recommend JPD Complete Electrical to anyone looking for an honest, helpful and reliable electrician. Thank you so much for being such a wonderful human being!",
+    "avatarColor": "bg-cyan-600",
+    "googleReviewId": "AbFvOqme-fWHQtRRmc2wAoCj0EbkwO-XZ9f86aGMzwTlbO-R4xvfHY3d77XOcdm6AiIKbOHWwEXGaA"
   },
   {
     "id": 32,
     "author": "Mark T",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-11-02",
-    "precision": "derived",
+    "publishedAt": "2026-11-02T03:54:24.523452Z",
+    "precision": "exact",
     "content": "Justin was great to deal with, very helpful, professional and reliable. Really happy with his work and would highly recommend!",
     "avatarColor": "bg-emerald-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmu0FwM8y0dmXJDdOndI5KvCkcsqSVikbJSGEKBGCPfmcgT5hgL5EJjlRmtIFgMmDDmocdXYg"
   },
   {
     "id": 33,
     "author": "Ian A",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-11-02",
-    "precision": "derived",
+    "publishedAt": "2026-11-02T02:16:45.050029Z",
+    "precision": "exact",
     "content": "Justin has just completed an install for us. Everything from arriving on time til he cleaned up and left was excellent. No question was too silly for him to answer respectfully and he gives me great confidence to use again",
     "avatarColor": "bg-slate-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkaX7d6ME9oybl3-mNKGIEw1SDc_apGbh03s_M9KnWYktu60PrmUYXYdCUQq_mbJa9h9Nlt"
   },
   {
     "id": 34,
     "author": "Leonardo M",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-27",
-    "precision": "derived",
+    "publishedAt": "2026-10-27T06:57:48.920665Z",
+    "precision": "exact",
     "content": "Great experience with Justin for my project. Industry professional and easy to work with I would highly reccomend for any electrical installs or residential/ commercial works!",
     "avatarColor": "bg-green-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmPCsdUskDMiIQ32e1ZIYrgOJvpCSorIHPTKm0iKBG6dbXXBP2N_S5UXiETGVbCX392cOc38A"
   },
   {
     "id": 35,
     "author": "Pia G",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-27",
-    "precision": "derived",
+    "publishedAt": "2026-10-27T01:43:03.005092Z",
+    "precision": "exact",
     "content": "Justin was extremely professional, knowledgeable, efficient and friendly. His communication was fantastic, and he was very accommodating to our timing needs. I would not hesitate to recommend him and if there are any further electrical needs for my home, I will use his services again!!",
     "avatarColor": "bg-indigo-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmBK8Gi6gvNU2JS8Tsw6fnZ1N4pJi6D8rZLsxfJKNHVQRFctBFrH7CyMiQSOHXQL1Wr2hNv"
   },
   {
     "id": 36,
     "author": "Roger F",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-27",
-    "precision": "derived",
+    "publishedAt": "2026-10-24T04:31:18.794661Z",
+    "precision": "exact",
     "content": "I would absolutely recommend JPD Complete Electrical. Justin was extremely professional, patient and organised. He listened and kept us informed and updated throughout the entire process. When we have electrical needs in the future, we will definitely be contacting Justin!",
     "avatarColor": "bg-blue-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOql7w92bwK5KAD_WPAAN8BL3dNX-0-3Dqm2Spl0TummF0xeOpCtkMiV27jsvSUD7EAc14rrnYA"
   },
   {
     "id": 37,
     "author": "Brad",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-20",
-    "precision": "derived",
+    "publishedAt": "2026-10-22T09:16:52.513050Z",
+    "precision": "exact",
     "content": "Exceptional Service Across All Our Sites! Justin at JDP Electrical has been an invaluable asset to our aged care independent living sites across Adelaide. He handles a wide range of electrical tasks for us, and his depth of knowledge and years of industry experience are evident in everything he does. What truly sets Justin apart is his incredible work ethic—he is exceptionally reliable, always brings a positive and enthusiastic attitude, and completes every job with standard-setting quality and care. Finding a trade professional who combines top-tier technical expertise with such outstanding professionalism is rare. We highly recommend Justin and JDP Electrical to anyone looking for dependable, high-quality electrical work!",
     "avatarColor": "bg-teal-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlVN2OP5cEocRy6wiP8iNphCAXQSv32nOJA8daxUMzkk6qlPq0Nmqp_i0jXiGud0084B-aKZg"
   },
   {
     "id": 38,
     "author": "Kirsty B",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-13",
-    "precision": "derived",
+    "publishedAt": "2026-10-14T21:12:04.732420Z",
+    "precision": "exact",
     "content": "I was very impressed with the service provided by Justin from JPD Complete Electrical. He responded to my enquiry promptly, kept me updated on his arrival time, and arrived exactly when he said he would. He took the time to discuss the best solution for the GPO I needed and completed the work efficiently, leaving the area clean and tidy when finished. What stood out most to me was the way he interacted with the work experience student who accompanied him. Justin was patient, encouraging, and respectful throughout the visit. It’s clear that he values teaching and supporting young people entering the trade. Highly recommended.",
     "avatarColor": "bg-purple-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOql-Z2pKMW8mQLGXK04cThHWPRy_0xd3w8Eg9bRpf2yXSHpkrHGnD56vGsmCyk64WRWzKlWWeg"
   },
   {
     "id": 39,
     "author": "Molly P",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-13",
-    "precision": "derived",
+    "publishedAt": "2026-10-11T09:42:24.859440Z",
+    "precision": "exact",
     "content": "We have been using Justin for all of our electrical needs for over 5 years and he is reliable, honest and shows incredible care in his workmanship and surroundings. Justin’s knowledge is extensive and he offers up alternatives for you to consider. Justin communicates with you through the entire process. We recently had a warranty case for an electrical item and Justin was super helpful providing all the information required for the claim. On top of all of this, Justin is a polite, respectful and a complete professional.",
     "avatarColor": "bg-orange-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOql1GcPlHeeo_43Ak69gP8l1TEmbH-JS8Z_P_bAAPXuUOjcmztmRlszQ-jHHtlp9PeAPYQ_hEA"
   },
   {
     "id": 40,
     "author": "Brett U",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-13",
-    "precision": "derived",
+    "publishedAt": "2026-10-11T08:39:17.048202Z",
+    "precision": "exact",
     "content": "Justin answered the initial text I sent quickly and was able to confirm a date shortly after. He arrived when he said he would after confirming the time on the day. He did a nice neat job. Thanks mate. I would thoroughly recommend him and will be using him again.",
     "avatarColor": "bg-lime-600",
-    "googleReviewId": null
-  },
-  {
-    "id": 30,
-    "author": "Kevin M",
-    "source": "Google",
-    "rating": 5,
-    "publishedAt": "2026-10-07",
-    "precision": "derived",
-    "content": "Found Justin to be an excellent local electrician, very easy to deal with, clearly explained costs both labour and parts with no surprises on the completion of the job. Arrived on time and was very efficient. Left area clean and tidy. I highly recommend Justin",
-    "avatarColor": "bg-cyan-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnurMsXLmbIBPWdSoDOJUCdK1a0uRTX_KCwkm2PdToTf2SjC6nStplu0ttC21Tjz3DLhDen"
   },
   {
     "id": 31,
     "author": "Lynne S",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-07",
-    "precision": "derived",
+    "publishedAt": "2026-10-07T06:07:19.343179Z",
+    "precision": "exact",
     "content": "Very happy with the excellent work provided by Justin. He has great attention to detail, problem solving and getting things just right. I was also impressed with the respectful way he treated his work experience student while explaining things to him and involving him in the process. I would have no hesitation in recommending Justin to anyone looking for a quality and well priced tradesman.",
     "avatarColor": "bg-sky-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlqNgf5yDQRNCCy3XI3qE9unSE6nMyQkGj698sNdXNiTqzZed3TOv5aRU_DV3n51AxTnfWz-A"
+  },
+  {
+    "id": 30,
+    "author": "Kevin M",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-10-06T23:51:24.576843Z",
+    "precision": "exact",
+    "content": "Found Justin to be an excellent local electrician, very easy to deal with, clearly explained costs both labour and parts with no surprises on the completion of the job. Arrived on time and was very efficient. Left area clean and tidy. I highly recommend Justin",
+    "avatarColor": "bg-cyan-600",
+    "googleReviewId": "AbFvOqnsx7HqqZ5kRUOjoJSe5oYuNEH0hTcv_HlFdc2MA1piwk8HZ2fCsoJTfRX7Q6KehkDNV8idkg"
   },
   {
     "id": 29,
     "author": "Luke P",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-06",
-    "precision": "derived",
+    "publishedAt": "2026-10-06T13:07:53.341786Z",
+    "precision": "exact",
     "content": "Couldn't be happier with the work. Reliable and easy to deal with from start to finish. The quality of the workmanship was excellent. Thanks Justin",
     "avatarColor": "bg-amber-600",
-    "googleReviewId": null
-  },
-  {
-    "id": 27,
-    "author": "Steven V",
-    "source": "Google",
-    "rating": 5,
-    "publishedAt": "2026-10-03",
-    "precision": "derived",
-    "content": "Justin provides a fantastic service as an electrician. He is incredibly professional, punctual and efficient. I will definitely use him in the future and can't recommend him enough!",
-    "avatarColor": "bg-rose-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmDwmAVfu04zT5ehr04k7N5XpxXoMQpXzOO4Fq_95F72TGPLTZjSRVfw3hHkPvhF0kdlCZDrA"
   },
   {
     "id": 28,
     "author": "Stacey F",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-03",
-    "precision": "derived",
+    "publishedAt": "2026-10-03T10:31:49.742053Z",
+    "precision": "exact",
     "content": "I had a great experience with Justin. He did an excellent job replacing my smoke alarms and mounting a few TVs for me. He was friendly, genuine, punctual and very professional throughout the whole process. His pricing was also very reasonable, and the work was completed to a high standard. I'll definitely be using Justin again and have already recommended him to my friends and family! Thanks again",
     "avatarColor": "bg-violet-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnSEoM0_tNEboD99vTuwXGJS4DyP5WC0ozeOWopnb8rSB1y2Ai7oXSJJPF9eyzD3_t5eyJZfQ"
+  },
+  {
+    "id": 27,
+    "author": "Steven V",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-10-03T07:28:31.624968Z",
+    "precision": "exact",
+    "content": "Justin provides a fantastic service as an electrician. He is incredibly professional, punctual and efficient. I will definitely use him in the future and can't recommend him enough!",
+    "avatarColor": "bg-rose-600",
+    "googleReviewId": "AbFvOqniYbtS7o8dKvFrcg6kV7e2KRCmmoH-yRw6KE4IxsGyCuNSvcbqfXMbWRk7RgQLijzH12ew-Q"
   },
   {
     "id": 26,
     "author": "Jake",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-10-01",
-    "precision": "derived",
+    "publishedAt": "2026-10-01T02:03:33.308366Z",
+    "precision": "exact",
     "content": "Justin has to be the most professional and friendly trades man I have ever had the pleasure of dealing with. He was punctual and knew exactly the most efficient and effective ways to navigate a technically complex job. JPD is saved within my contacts for all future electrical jobs. 5/5 Stars",
     "avatarColor": "bg-red-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlegNBuYmIEWViIRyTUER3yNpgoyhGyFF7KDekNUunbvzBGxzCXeEHM6l6RgHZxRp-qAXyjyA"
   },
   {
     "id": 25,
     "author": "Kapil K",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-09-02",
-    "precision": "derived",
+    "publishedAt": "2026-08-31T11:49:22.181262Z",
+    "precision": "exact",
     "content": "Have been using Justin for many years and no job is too small. From adding power points or replacing smoke alarms to provisioning new CAT 6 data points and camera installations, he has handled everything with utmost care, and keeps your property clean. Will not hesitate to recommend nor continue using his services.",
     "avatarColor": "bg-pink-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnUleV5csCuY2Tm0Vw1o_NAWXfU8nK8LqpSLxgA3Qs99KRFoBimedg9xUdBS3IghF_FROK9"
   },
   {
     "id": 24,
     "author": "Alan W",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-08-26",
-    "precision": "derived",
+    "publishedAt": "2026-08-27T08:05:47.122311Z",
+    "precision": "exact",
     "content": "Jason provided great same day service replacing light switches to three locations in our home. Great job at a great price.",
     "avatarColor": "bg-indigo-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnA63T-v7QO3PcPWZ_XFzx2Vinck9ahFLt1c_nAucGjffD4nJto8wJ3gcbMMsxtbxeJ47AV"
   },
   {
     "id": 23,
@@ -235,231 +257,253 @@
     "author": "Amy H",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-22",
-    "precision": "derived",
+    "publishedAt": "2026-07-22T10:44:36.212717Z",
+    "precision": "exact",
     "content": "Great price. Fantastic service from start to finish. Communication is always excellent, Justin completed the work to a very high standard, was very professional, friendly, and took the time to explain everything clearly. It's great to find a reliable electrician who genuinely cares about the quality of their work. Highly recommend and will definitely be using him again for any future electrical work.",
     "avatarColor": "bg-orange-700",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnDsac406dJaY_MXuwDH2NmvMP1gx4OIcX0Vqdx1qMQSOYuxcaXhnZE7Ielp3-EAZcx05j7"
   },
   {
     "id": 21,
     "author": "Tracy P",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-21",
-    "precision": "derived",
+    "publishedAt": "2026-07-21T00:32:22.472275Z",
+    "precision": "exact",
     "content": "Justin's work is exceptional. He is extremely thorough, ensuring safety and compliance at all times. He communicated the requirements and solutions throughout. I highly recommend JPD Complete Electrical.",
     "avatarColor": "bg-red-700",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqnTkbY2OT5UTqxGNGMV4WYPh3gwcY1d1rGFn09tHlauS6bcf5i38hmylcV8Y0y8InrdpFSPaA"
   },
   {
     "id": 20,
     "author": "Parris D",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-18",
-    "precision": "derived",
+    "publishedAt": "2026-07-18T06:14:52.195995Z",
+    "precision": "exact",
     "content": "Highly recommend Justin! Really happy with the service from start to finish. Communication was excellent, he was quick to respond, and was able to provide a quote from a few photos I sent, which made everything so easy. Justin offered a few different options, made some helpful suggestions, and was great to deal with throughout. I'd happily use him again and recommend him to anyone looking for an electrician.",
     "avatarColor": "bg-zinc-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOql4R2SWYKCbs8xCo_EMczEJNeEmsxNf4rah9Px5Z73oMJZb94duf9cvfcJAQ17mffK1_T7w"
   },
   {
     "id": 18,
     "author": "Zane J",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-10",
-    "precision": "derived",
+    "publishedAt": "2026-07-12T06:47:39.355260Z",
+    "precision": "exact",
     "content": "I had the opportunity to observe Justin's work firsthand while on site in a professional capacity, and it was immediately clear that he takes a great deal of pride in his work. Throughout the job, his attention to detail, communication, and workmanship consistently stood out. What also impressed me was the way he involved a work experience student throughout the day. He took the time to explain what he was doing, answer questions, and provide genuine guidance, all while maintaining a high standard of work, culture and keeping the job moving efficiently. It reflected both his professionalism and his willingness to invest in the next generation of tradespeople. Everything was completed professionally, efficiently, and to an exceptionally high standard. I would have no hesitation recommending Justin to anyone looking for quality workmanship and a tradesman who genuinely cares about doing the job properly.",
     "avatarColor": "bg-yellow-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkwmI14N3hkNn-6NMBA7VEGTVShD1jmQrhhFo92IbXkWHqBh_obMK_2N24Micmw1liIpWNrGA"
   },
   {
     "id": 19,
     "author": "Natalie D",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-10",
-    "precision": "derived",
+    "publishedAt": "2026-07-12T01:26:39.040802Z",
+    "precision": "exact",
     "content": "Justin has done multiple jobs at my office space and home. He is a very reliable, tidy and reasonably priced electrician. If you're looking for an electrician in Adelaide, I recommend you give him a go!",
     "avatarColor": "bg-slate-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkF2TyS2gkol2cGSkvzI4YZcRH3eeMfT9i1_yBTkrK9oEdYHxfYdk5FFIJ3YcrVjuKWwJfC"
   },
   {
     "id": 16,
     "author": "Natalie A",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-09",
-    "precision": "derived",
+    "publishedAt": "2026-07-09T06:24:52.577295Z",
+    "precision": "exact",
     "content": "I couldn't be happier with the service from Justin and Chad! From start to finish, they were professional, punctual, and incredibly knowledgeable. Justin installed my TV aerial and wall-mounted my TV perfectly, taking the time to ensure everything was level, secure, and neatly finished with outstanding attention to detail. The quality of the workmanship was fabulous, and he left everything clean and tidy when the job was complete. He also explained everything clearly and made sure I was happy with the final setup before leaving. It's so refreshing to find someone who genuinely takes pride in their work. I would highly recommend him to anyone looking for a reliable, skilled, and friendly electrician. I'll definitely be using his services again in the future.",
     "avatarColor": "bg-fuchsia-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlH3vDyPCKmi87xadNBPfEnWIx9P12lT5wcKLLwlHhDekJi5J6MFVLBkr53ZF9JOZQO_FkEaw"
   },
   {
     "id": 17,
     "author": "Trav",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-09",
-    "precision": "derived",
+    "publishedAt": "2026-07-09T05:09:16.484601Z",
+    "precision": "exact",
     "content": "Was reliable and easy to deal with. Worked efficiently and with attention to detail. Everything was left in a clean and neat standard. Great to work with would recommend to anyone in need of an electrician.",
     "avatarColor": "bg-lime-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqm6UNAw0Se30POeif66mWq0e7sGn-ZskeTp_0n2AQkkd9Nt8ZOQyGhaSYvulcqaTVB7kddpyw"
   },
   {
     "id": 10,
     "author": "Kristie M",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-08",
-    "precision": "derived",
+    "publishedAt": "2026-07-08T05:00:53.290630Z",
+    "precision": "exact",
     "content": "I have used JPD Complete Electrical on 2 occasions now and Justin has completed my jobs to a highly professional standard, quickly and with no mess left behind. The work required was explained to me in detail and highly competitive quotes given. Friendly, expert customer service provided. I would highly recommend giving JPD Complete electrical a go!",
     "avatarColor": "bg-rose-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqm3zU2ce5BztvaTQoIz8KtrC0WXe3xD2s-Es_gUH7GoXrpQKi7_dE0es8AV2hUGYqrODi_BIw"
   },
   {
     "id": 11,
     "author": "Jan K",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-07",
-    "precision": "derived",
+    "publishedAt": "2026-07-07T07:33:11.879763Z",
+    "precision": "exact",
     "content": "I highly recommend Justin from JPD Complete Electrical. They handled a full switchboard upgrade and more for my house and did a meticulous job. They were professional, friendly and completely transparent with the quote, and left my home spotless when they were done. It's great to find a local tradie I can trust with my home's safety. Thanks again!",
     "avatarColor": "bg-violet-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkZRvaoED8UphN_Bv4YZYHpOEJB-fs86sAMtq_ybQy-vQmxLl7gSyLoHD9dty10ozdAvC5Ymg"
   },
   {
     "id": 12,
     "author": "Matt W",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-07-03",
-    "precision": "derived",
+    "publishedAt": "2026-07-03T06:48:01.891632Z",
+    "precision": "exact",
     "content": "Justin is unreal, goes above and beyond to make sure the customer is happy.",
     "avatarColor": "bg-amber-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlBvvwngrw0wMPXXcA47xtna-2cA10N6GBQDeMPiRHSsBbCsh5qHuaOX_9ktlCdw6ViN1NODg"
   },
   {
     "id": 13,
     "author": "Taylor E",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-05-20",
-    "precision": "derived",
+    "publishedAt": "2026-05-18T09:17:49.578239Z",
+    "precision": "exact",
     "content": "Justin has become our go to Electrician and has done various jobs for us. Big and small. He is professional, knowledgeable, incredibly tidy and always fits us in.",
     "avatarColor": "bg-cyan-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkAC0thWi5VhM9m-Xm0aAwaHDHboTEwLPNAQv_rALtpfMDxj9AlqYuq0ypPhei6TUNaxCZVPw"
   },
   {
     "id": 14,
     "author": "Bailey H",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-05-20",
-    "precision": "derived",
+    "publishedAt": "2026-05-17T23:30:59.677582Z",
+    "precision": "exact",
     "content": "Justin was very professional and did a great job of completing my electrical needs around the house. Within a day he installed multiple power points, ethernet points, a tv antenna and other odd jobs here and there and I couldn't be happier with the service provided. I would recommend Justin to anyone who needs an electrician!!",
     "avatarColor": "bg-sky-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlf5_ERGs3mAUDmes60EWNgh87mmR8RsZCVv1dVazUBS7ctVlpFpK1giwadvvbGUM87SSiAuQ"
+  },
+  {
+    "id": 46,
+    "author": "Jarrod M",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-05-14T08:48:00.060538Z",
+    "precision": "exact",
+    "content": "Justin is extremely professional and a wealth of knowledge. Trustworthy and honest throughout the process and will walk you through the entire job. Would recommend",
+    "avatarColor": "bg-rose-600",
+    "googleReviewId": "AbFvOqmkn0M2ZUhzpH0D7Bm0UFIEJeZIMCPtRLDDHbRzMTREptxh7dqE2Nzn7bUameR1Uid99n6l"
+  },
+  {
+    "id": 47,
+    "author": "Jake A",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2026-05-14T05:20:05.949004Z",
+    "precision": "exact",
+    "content": "Great bloke to deal with. Justin is prompt and on time. Service is impeccable",
+    "avatarColor": "bg-violet-600",
+    "googleReviewId": "AbFvOqnoloF4W8tpTSq__vaL7IvT9W8ykCShczW3JZAF6-4SnWaLSD6qzd8iVB-JK_js9oqt3bPdXQ"
   },
   {
     "id": 15,
     "author": "Kathy S",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-02-11",
-    "precision": "derived",
+    "publishedAt": "2026-02-14T02:43:52.765807Z",
+    "precision": "exact",
     "content": "Justin was very helpful and professional. He did a great job!",
     "avatarColor": "bg-emerald-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmiti_IklSNXsnKklWX1ZuKx-cP-T8shnPIJX130TkiYb7N-PXyBI-7epmI04-3ayEATD9S-Q"
   },
   {
     "id": 9,
     "author": "Jack",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2026-01-12",
-    "precision": "derived",
+    "publishedAt": "2026-01-12T04:35:35.992444Z",
+    "precision": "exact",
     "content": "Highly recommend! Justin was extremely responsive with great communication from the start and followed up to make sure everything was perfect. He truly goes above and beyond to provide a high-quality service. Will definitely be using him for all my future electrical needs!",
     "avatarColor": "bg-red-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqmEkq7l4V6iFmeYl0Mgga-XJKPRMPprpYI20HitYDUOskY1cla0RSp_7Ve4djZUJNFczrQBiA"
   },
   {
     "id": 4,
     "author": "Paula B",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2025-12-23",
-    "precision": "derived",
+    "publishedAt": "2025-12-21T07:05:03.397963Z",
+    "precision": "exact",
     "content": "Justin recently installed a ceiling fan to our home, very professional, reliable and knowledgeable. He did a great job, we are very happy with the work, would highly recommend him.",
     "avatarColor": "bg-pink-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkurs_aGugPvq4eAAgFZaA9NSqoLawa3BU4LlVqClgAGqij_FrchLTOwhmMNytaIepZnw6Vxg"
   },
   {
     "id": 5,
     "author": "4d E",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2025-12-23",
-    "precision": "derived",
+    "publishedAt": "2025-12-16T22:10:16.807867Z",
+    "precision": "exact",
     "content": "I'd like to give a 5-star rating to Justin from JPD Electrical. We had very old electrical cabling throughout our roof, which posed a safety risk to our family. Justin clearly understood our concerns and carried out the necessary repairs... His expertise and advice were invaluable... Thank you, Justin.",
     "avatarColor": "bg-indigo-600",
-    "googleReviewId": null
-  },
-  {
-    "id": 1,
-    "author": "Adam R",
-    "source": "Google",
-    "rating": 5,
-    "publishedAt": "2025-12-14",
-    "precision": "derived",
-    "content": "Justin is hands down the best electrician I’ve ever dealt with. He was on time, professional, and explained everything in a way that was easy to understand. The quality of his work is outstanding, and he went above and beyond to make sure everything was safe, tidy, and working perfectly before he left. Friendly, reliable, and genuinely great at what he does , I wouldn’t hesitate to recommend Justin to anyone needing electrical work done. Five stars well deserved!",
-    "avatarColor": "bg-blue-600",
-    "googleReviewId": null
-  },
-  {
-    "id": 2,
-    "author": "Cam M",
-    "source": "Google",
-    "rating": 5,
-    "publishedAt": "2025-12-14",
-    "precision": "derived",
-    "content": "Recently had Justin from JPD come out for a lighting upgrade and tv/soundbar wall mounting as part of a small renovation at home and I’m really happy with how it turned out. He handled everything no dramas, plus happily looked at some other things around the house that I had a few questions about. Overall was a good experience. On time, easy to talk to, explained what he was doing and kept things tidy. Very professional and clearly knows his stuff, but also relaxed and not pushy. If you need something done in Adelaide and want someone reliable who does quality work without any drama, I’d definitely recommend giving him a call.",
-    "avatarColor": "bg-green-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqldQ9JcYFBwCB2EfPhts5WIORPBXWP1Ms7hVRTn45Dx1HkuufhCkgtwxmIZK67DHp0K8c9O0g"
   },
   {
     "id": 6,
     "author": "David",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2025-12-14",
-    "precision": "derived",
+    "publishedAt": "2025-12-10T11:57:02.099665Z",
+    "precision": "exact",
     "content": "Reliable, honest and great work ethic. Justin did a heap of electrical work for me last year... everything was done to a very high standard and at a fair price. Highly recommend.",
     "avatarColor": "bg-purple-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqkRnfIIv62ggK-zRSYaWaaX4hgGk7y3qTPnUOAowjY8NuU7p1VAhrkSoA2wHMrzxGP4VWfz"
   },
   {
     "id": 7,
     "author": "Daniel D",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2025-12-14",
-    "precision": "derived",
+    "publishedAt": "2025-12-08T22:22:53.842333Z",
+    "precision": "exact",
     "content": "Had Justin attend my workplace to find and repair an electrical fault. Not only did he arrive promptly, but he also took the time to clearly explain every step of the process. Exceptional service...",
     "avatarColor": "bg-orange-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlxIZvpQwkIexgPxEHAKjekBVun7JYpc9CmTfWUVXrKeeUgK7TK6uzUaZbbkc4TYulYTXAovw"
   },
   {
     "id": 8,
     "author": "Gary D",
     "source": "Google",
     "rating": 5,
-    "publishedAt": "2025-12-14",
-    "precision": "derived",
+    "publishedAt": "2025-12-05T01:32:29.739097Z",
+    "precision": "exact",
     "content": "Justin provides a prompt, professional and friendly service at reasonable prices and I don't hesitate to recommend him.",
     "avatarColor": "bg-teal-600",
-    "googleReviewId": null
+    "googleReviewId": "AbFvOqlyv84PvTF89aseV4XL_MkG7NiiaE8o2O3IVLj3rleQa-8brl5V34GGoq1mRmX0CKpZWI2ADw"
+  },
+  {
+    "id": 1,
+    "author": "Adam R",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2025-12-02T07:21:36.670031Z",
+    "precision": "exact",
+    "content": "Justin is hands down the best electrician I’ve ever dealt with. He was on time, professional, and explained everything in a way that was easy to understand. The quality of his work is outstanding, and he went above and beyond to make sure everything was safe, tidy, and working perfectly before he left. Friendly, reliable, and genuinely great at what he does , I wouldn’t hesitate to recommend Justin to anyone needing electrical work done. Five stars well deserved!",
+    "avatarColor": "bg-blue-600",
+    "googleReviewId": "AbFvOqnu9FUi0pmWYUaY40BSUI37k6a1Fy2gjxRBWAE3y0Nt3jT8gCJJgzh-Ahgdct6nSEYEcHG1Fg"
+  },
+  {
+    "id": 2,
+    "author": "Cam M",
+    "source": "Google",
+    "rating": 5,
+    "publishedAt": "2025-12-01T09:01:49.862596Z",
+    "precision": "exact",
+    "content": "Recently had Justin from JPD come out for a lighting upgrade and tv/soundbar wall mounting as part of a small renovation at home and I’m really happy with how it turned out. He handled everything no dramas, plus happily looked at some other things around the house that I had a few questions about. Overall was a good experience. On time, easy to talk to, explained what he was doing and kept things tidy. Very professional and clearly knows his stuff, but also relaxed and not pushy. If you need something done in Adelaide and want someone reliable who does quality work without any drama, I’d definitely recommend giving him a call.",
+    "avatarColor": "bg-green-600",
+    "googleReviewId": "AbFvOqlFSepJMtuguXQ8QM2zzeEuGPValeYbdQsGikLkfhJa-5RolIFnTUoT00hQweWWOufHt0ar8Q"
   },
   {
     "id": 3,
@@ -470,17 +514,6 @@
     "precision": "unknown",
     "content": "Wasn’t sure who to call when my powerpoints in my new townhouse all went. Called JPD and they were so helpful and fixed the issue for me right away, great price too. Definitely will use them again for all future needs!!",
     "avatarColor": "bg-blue-800",
-    "googleReviewId": null
-  },
-  {
-    "id": 44,
-    "author": "Samreet B",
-    "source": "Google",
-    "rating": 5,
-    "publishedAt": "2026-11-01",
-    "precision": "derived",
-    "content": "We had an electrical emergency at around 10 pm when our safety switch tripped and the whole house lost power. We contacted JPD Complete Electrical, and the electrician was incredibly polite, kind and professional. What impressed us most was that he patiently guided us over the phone and helped us resolve the issue without charging us anything. He did it purely out of kindness and humanity, without expecting anything in return. It's rare to find people who are so genuine and willing to help others, especially late at night. We are truly grateful for his kindness and support. Highly recommend JPD Complete Electrical to anyone looking for an honest, helpful and reliable electrician. Thank you so much for being such a wonderful human being!",
-    "avatarColor": "bg-cyan-600",
     "googleReviewId": null
   }
 ]
