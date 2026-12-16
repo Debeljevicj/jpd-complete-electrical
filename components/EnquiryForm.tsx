@@ -81,9 +81,9 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
     };
 
     const field =
-        'w-full rounded-lg border border-navy/15 bg-white px-3.5 py-3 text-base text-navy outline-none transition placeholder:text-neutral-slate/70 focus:border-transparent focus:ring-2 focus:ring-gold';
-    const label = 'mb-1.5 block text-sm font-semibold text-navy';
-    const optional = <span className="ml-1 text-xs font-normal text-neutral-slate">optional</span>;
+        'w-full rounded-lg border border-navy/15 bg-white px-3.5 py-3 text-base phone:min-h-[56px] phone:px-4 phone:text-lg text-navy outline-none transition placeholder:text-neutral-slate/70 focus:border-transparent focus:ring-2 focus:ring-gold';
+    const label = 'mb-1.5 block text-sm phone:mb-2 phone:text-[17px] font-semibold text-navy';
+    const optional = <span className="ml-1 text-xs phone:text-[15px] font-normal text-neutral-slate">optional</span>;
 
     // On a phone the contact form asks who you are first, then the rest.
     const nextStep = () => {
@@ -171,7 +171,7 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                 {open ? (
                     <>
                 {stepOnPhone && !more && (
-                    <button type="button" onClick={nextStep} className="pill pill-gold w-full md:hidden">
+                    <button type="button" onClick={nextStep} className="pill pill-gold min-h-[56px] w-full text-lg md:hidden">
                         Next <ArrowRight className="h-4 w-4" />
                     </button>
                 )}
@@ -180,11 +180,11 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                     instead of two, and the reply time is readable before choosing. */}
                 <fieldset>
                     <legend className={label}>How urgent is it? *</legend>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                         {URGENCY_OPTIONS.map((o) => (
                     <label
                         key={o.value}
-                        className={`flex cursor-pointer items-start gap-2.5 rounded-lg border-2 px-3 py-2.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
+                        className={`flex cursor-pointer items-start gap-2.5 rounded-lg border-2 px-3 py-2.5 phone:min-h-[56px] phone:items-center phone:px-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
                             URGENCY_COLOURS[o.value][formData.urgency === o.value ? 1 : 0]
                         }`}
                     >
@@ -200,8 +200,8 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                             className="mt-1 h-3.5 w-3.5 shrink-0 accent-current outline-none phone:sr-only"
                         />
                         <span>
-                            <span className="block text-sm font-semibold">{o.tile}</span>
-                            <span className="block text-xs phone:tracking-tight">{o.note}</span>
+                            <span className="block text-sm phone:text-[17px] font-semibold">{o.tile}</span>
+                            <span className="block text-xs phone:text-[15px]">{o.note}</span>
                         </span>
                     </label>
                 ))}
@@ -215,7 +215,7 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                             {TIMEFRAME_OPTIONS.map((t) => (
                                 <label
                                     key={t}
-                                    className={`flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg border-2 px-2.5 py-2 text-center text-sm font-semibold leading-snug transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
+                                    className={`flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg border-2 px-2.5 py-2 text-center text-sm phone:min-h-[56px] phone:px-1.5 phone:text-base font-semibold leading-snug transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
                                         formData.timeframe === t ? 'border-navy bg-navy text-white' : 'border-navy/15 text-navy hover:border-navy/50'
                                     }`}
                                 >
@@ -292,7 +292,7 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                     <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="pill pill-gold w-full shrink-0 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                        className="pill pill-gold w-full shrink-0 phone:min-h-[56px] phone:text-lg disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                         {status === 'sending' ? (
                             <>
@@ -304,7 +304,7 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                             </>
                         )}
                     </button>
-                    <p className="text-xs leading-relaxed text-neutral-slate">
+                    <p className="text-xs phone:text-[15px] leading-relaxed text-neutral-slate">
                         Your details are only used to reply to you and do the job.{' '}
                         <Link href="/privacy" className="underline hover:text-gold-dark">Privacy policy</Link>
                     </p>
@@ -312,7 +312,7 @@ export default function EnquiryForm({ start = false, stepOnPhone = false }: { st
                 </div>
                     </>
                 ) : (
-                    <button type="submit" className="pill pill-gold w-full">
+                    <button type="submit" className="pill pill-gold w-full phone:min-h-[56px] phone:text-lg">
                         Start your enquiry <ArrowRight className="h-4 w-4" />
                     </button>
                 )}

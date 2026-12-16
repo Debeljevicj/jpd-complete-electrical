@@ -130,8 +130,8 @@ export default function HomeHero() {
 
                     <div className="pb-[120px] md:pb-[190px] xl:pt-[104px]">
                         <div className="rounded-2xl bg-white p-5 shadow-2xl shadow-black/30 sm:p-7">
-                            <h2 className="font-heading text-2xl font-semibold tracking-tight text-navy">Get a free quote</h2>
-                            <p className="mb-4 mt-1 text-sm text-neutral-slate sm:mb-5">Justin replies, usually the same day.</p>
+                            <h2 className="font-heading text-2xl phone:text-[2rem] phone:leading-tight font-semibold tracking-tight text-navy">Get a free quote</h2>
+                            <p className="mb-4 mt-1 text-sm phone:mb-5 phone:text-[17px] text-neutral-slate sm:mb-5">Justin replies, usually the same day.</p>
                             <EnquiryForm start />
                         </div>
                     </div>

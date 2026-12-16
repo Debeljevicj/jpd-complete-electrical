@@ -42,13 +42,13 @@ export default function ContactContent() {
                             </p>
 
                             <div className="mt-6 flex flex-wrap gap-2.5 phone:mt-3 phone:grid phone:grid-cols-2">
-                                <a href="sms:0435006420" className="pill pill-ghost-light border-white [--edge:#9DB4C3] min-h-[46px] px-3.5 text-sm sm:px-5 sm:text-[15px]">
+                                <a href="sms:0435006420" className="pill pill-ghost-light border-white [--edge:#9DB4C3] min-h-[46px] px-3.5 text-base sm:px-5 sm:text-[15px]">
                                     <MessageSquare className="h-4 w-4" /> Text
                                 </a>
-                                <a href="mailto:admin@jpdcompleteelectrical.com.au" className="pill pill-ghost-light border-white [--edge:#9DB4C3] min-h-[46px] px-3.5 text-sm sm:px-5 sm:text-[15px]">
+                                <a href="mailto:admin@jpdcompleteelectrical.com.au" className="pill pill-ghost-light border-white [--edge:#9DB4C3] min-h-[46px] px-3.5 text-base sm:px-5 sm:text-[15px]">
                                     <Mail className="h-4 w-4" /> Email
                                 </a>
-                                <Link href="/card" className="pill pill-ghost-light border-white [--edge:#9DB4C3] phone:hidden min-h-[46px] px-3.5 text-sm sm:px-5 sm:text-[15px]">
+                                <Link href="/card" className="pill pill-ghost-light border-white [--edge:#9DB4C3] phone:hidden min-h-[46px] px-3.5 text-base sm:px-5 sm:text-[15px]">
                                     <UserPlus className="h-4 w-4" /> Save number
                                 </Link>
                             </div>
@@ -59,8 +59,8 @@ export default function ContactContent() {
                         <div>
                         <div className="rounded-2xl bg-white p-5 text-navy shadow-2xl md:p-8">
                             <p className="eyebrow mb-3 phone:hidden">Send an enquiry</p>
-                            <h2 className="display text-3xl text-navy">Get a free quote</h2>
-                            <p className="mt-1.5 text-sm text-neutral-slate md:hidden">Justin replies, usually the same day.</p>
+                            <h2 className="display text-3xl phone:text-[2rem] text-navy">Get a free quote</h2>
+                            <p className="mt-2 text-[17px] text-neutral-slate md:hidden">Justin replies, usually the same day.</p>
                             <p className="phone:hidden mt-3 text-sm leading-relaxed text-neutral-slate">
                                 The easiest way to get a quote is the form below. Send a few details about the
                                 job and Justin will come back to you, usually the same day. You can fill it in
