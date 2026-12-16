@@ -128,7 +128,7 @@ export function mergeReviews(onFile, incoming, { minRating = 4 } = {}) {
         });
         nextId++;
         added++;
-        log.push(`new review: ${candidate.author} (${candidate.rating} stars)`);
+        log.push(`new review: ${candidate.author} (${candidate.rating} stars, ${(candidate.publishedAt || 'no date').slice(0, 10)}): ${candidate.content.replace(/\s+/g, ' ').slice(0, 160)}`);
     }
 
     reviews.sort((a, b) => {
