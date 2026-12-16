@@ -2,200 +2,144 @@
 /**
  * Pulls new Google reviews into data/reviews.json.
  *
- * Runs weekly from .github/workflows/refresh-reviews.yml. Uses the official
- * Places API rather than scraping the public listing: scraping Google is
- * against their terms, needs a headless browser because the page is
- * JavaScript-rendered, and gets CAPTCHA'd from CI runner IPs. It would work
- * for a fortnight and then fail silently, which is the worst outcome.
+ * Runs weekly from .github/workflows/refresh-reviews.yml. Reads the Business
+ * Profile API as the profile's owner. The Places API was the first attempt and
+ * cannot work here: JPD is a service-area listing with its address hidden, and
+ * Places does not return those at all. See docs/REVIEWS-AUTOMATION.md.
  *
- * Two deliberate constraints:
- *
- *   1. The API returns at most five reviews and you cannot choose which. So
- *      this APPENDS new ones and never deletes. The hand-picked back catalogue,
- *      including the long detailed reviews that actually sell, stays put.
- *   2. Existing reviews are left alone apart from upgrading a `derived` date to
- *      the `exact` timestamp when the API happens to return that same review.
+ * It only ever adds. Reviews already on file are left as written, apart from
+ * swapping a back-derived date for Google's real timestamp. The rules are in
+ * scripts/reviews-merge.mjs.
  *
  * Usage:
- *   GOOGLE_PLACES_API_KEY=... node scripts/refresh-reviews.mjs [--dry-run]
+ *   node scripts/refresh-reviews.mjs [--dry-run]
  *
- * Place ID is read from GOOGLE_PLACE_ID, or looked up by name and printed so
- * it can be pinned in the workflow.
+ * Needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GBP_REFRESH_TOKEN (a refresh
+ * token with the business.manage scope, from the account that owns the
+ * profile). GBP_LOCATION ("accounts/123/locations/456") pins the listing; left
+ * unset, the script lists what the account can see and uses it if there is
+ * exactly one.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { fromBusinessProfile, mergeReviews } from './reviews-merge.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = join(ROOT, 'data', 'reviews.json');
 
-const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
-const PLACE_ID = process.env.GOOGLE_PLACE_ID;
-const BUSINESS_QUERY = process.env.GOOGLE_PLACE_QUERY || 'JPD Complete Electrical, Adelaide SA';
+const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GBP_REFRESH_TOKEN, GBP_LOCATION } = process.env;
 const DRY_RUN = process.argv.includes('--dry-run');
-
-/** Tailwind avatar colours, cycled so a new reviewer never lands colourless. */
-const AVATAR_COLOURS = [
-    'bg-blue-600', 'bg-green-600', 'bg-purple-600', 'bg-orange-600', 'bg-teal-600',
-    'bg-indigo-600', 'bg-pink-600', 'bg-red-600', 'bg-rose-600', 'bg-violet-600',
-    'bg-amber-600', 'bg-cyan-600', 'bg-sky-600', 'bg-emerald-600', 'bg-fuchsia-600',
-    'bg-lime-600', 'bg-yellow-600', 'bg-slate-600', 'bg-zinc-600',
-];
 
 function fail(message) {
     console.error(`refresh-reviews: ${message}`);
     process.exit(1);
 }
 
-if (!API_KEY) {
-    fail('GOOGLE_PLACES_API_KEY is not set. See docs/REVIEWS-AUTOMATION.md.');
+for (const [name, value] of Object.entries({ GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GBP_REFRESH_TOKEN })) {
+    if (!value) fail(`${name} is not set. See docs/REVIEWS-AUTOMATION.md.`);
 }
 
-/** Resolves a Place ID from the business name, for first-time setup. */
-async function lookupPlaceId() {
-    const res = await fetch('https://places.googleapis.com/v1/places:searchText', {
+async function accessToken() {
+    const res = await fetch('https://oauth2.googleapis.com/token', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Goog-Api-Key': API_KEY,
-            'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress',
-        },
-        body: JSON.stringify({ textQuery: BUSINESS_QUERY }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            refresh_token: GBP_REFRESH_TOKEN,
+            client_id: GOOGLE_CLIENT_ID,
+            client_secret: GOOGLE_CLIENT_SECRET,
+        }),
     });
-
-    if (!res.ok) fail(`place lookup failed (${res.status}): ${await res.text()}`);
-
-    const { places = [] } = await res.json();
-    if (places.length === 0) fail(`no place found for "${BUSINESS_QUERY}"`);
-
-    console.log('Matched places:');
-    for (const p of places.slice(0, 3)) {
-        console.log(`  ${p.id}  ${p.displayName?.text} - ${p.formattedAddress}`);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || !body.access_token) {
+        // invalid_grant is the one to expect: the sign-in was revoked or expired.
+        fail(`Google refused the sign-in (${body.error || res.status}). Mint a new refresh token, see docs/REVIEWS-AUTOMATION.md.`);
     }
-    console.log(`\nPin this as GOOGLE_PLACE_ID: ${places[0].id}\n`);
-    return places[0].id;
+    return body.access_token;
 }
 
-async function fetchPlace(placeId) {
-    const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
-        headers: {
-            'X-Goog-Api-Key': API_KEY,
-            'X-Goog-FieldMask': 'id,displayName,rating,userRatingCount,reviews',
-        },
-    });
+async function get(url, token) {
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (res.ok) return res.json();
 
-    if (!res.ok) fail(`place details failed (${res.status}): ${await res.text()}`);
-    return res.json();
-}
-
-/**
- * Normalises a name for matching. The site shows "Daniel D" where the API
- * returns "Daniel Dawson", so comparing full strings would import a duplicate
- * of a review that is already on the site under a shortened name.
- */
-function nameKey(author) {
-    return (author || '').trim().toLowerCase().split(/\s+/)[0] || '';
-}
-
-/** First words of the review body, which is what actually identifies it. */
-function textKey(content) {
-    return (content || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9 ]+/g, '')
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 12)
-        .join(' ');
-}
-
-function isSameReview(existing, incoming) {
-    if (existing.googleReviewId && incoming.googleReviewId) {
-        return existing.googleReviewId === incoming.googleReviewId;
+    const text = await res.text();
+    if (res.status === 429 || /quota/i.test(text)) {
+        fail(`Google is refusing the call on quota (${res.status}). A project that has not been approved for the Business Profile API has a quota of 0. See docs/REVIEWS-AUTOMATION.md.\n${text}`);
     }
-    // Reviews imported by hand have no API id, so fall back to the text. The
-    // body is compared on its opening words because the site's copies were
-    // sometimes trimmed with an ellipsis when they were pasted in.
-    const a = textKey(existing.content);
-    const b = textKey(incoming.content);
-    if (a && b && (a.startsWith(b) || b.startsWith(a))) return true;
-    return false;
+    if (res.status === 403 && /disabled|not been used/i.test(text)) {
+        fail(`An API is not enabled on the Cloud project. See docs/REVIEWS-AUTOMATION.md.\n${text}`);
+    }
+    fail(`${url} failed (${res.status}): ${text}`);
+}
+
+/** Finds the listing when GBP_LOCATION is not pinned. */
+async function findLocation(token) {
+    const { accounts = [] } = await get('https://mybusinessaccountmanagement.googleapis.com/v1/accounts', token);
+    const found = [];
+    for (const account of accounts) {
+        const { locations = [] } = await get(
+            `https://mybusinessbusinessinformation.googleapis.com/v1/${account.name}/locations?readMask=name,title&pageSize=100`,
+            token,
+        );
+        for (const location of locations) {
+            found.push({ path: `${account.name}/${location.name}`, title: location.title });
+        }
+    }
+
+    if (found.length === 0) fail('this Google account has no Business Profile locations. Was it the right account at sign-in?');
+
+    console.log('Listings this account can see:');
+    for (const f of found) console.log(`  ${f.path}  ${f.title}`);
+
+    if (found.length > 1) fail('more than one listing. Set GBP_LOCATION to the right one from the list above.');
+
+    console.log(`\nPin this as GBP_LOCATION: ${found[0].path}\n`);
+    return found[0].path;
+}
+
+async function fetchAllReviews(location, token) {
+    const all = [];
+    let pageToken = '';
+    let summary = {};
+    do {
+        const page = await get(
+            `https://mybusiness.googleapis.com/v4/${location}/reviews?pageSize=50${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`,
+            token,
+        );
+        all.push(...(page.reviews || []));
+        summary = { averageRating: page.averageRating, totalReviewCount: page.totalReviewCount };
+        pageToken = page.nextPageToken || '';
+    } while (pageToken);
+    return { reviews: all, ...summary };
 }
 
 async function main() {
-    const placeId = PLACE_ID || (await lookupPlaceId());
-    const place = await fetchPlace(placeId);
+    const token = await accessToken();
+    const location = GBP_LOCATION || (await findLocation(token));
+    const fetched = await fetchAllReviews(location, token);
 
-    const existing = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
-    const incoming = (place.reviews || []).map((r) => ({
-        googleReviewId: r.name || null,
-        author: r.authorAttribution?.displayName?.trim() || 'Google user',
-        rating: r.rating ?? 5,
-        publishedAt: r.publishTime || null,
-        content: (r.originalText?.text || r.text?.text || '').trim(),
-    }));
+    const onFile = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
+    const incoming = fetched.reviews.map(fromBusinessProfile);
 
-    console.log(`Place: ${place.displayName?.text} (${place.rating} from ${place.userRatingCount} ratings)`);
-    console.log(`API returned ${incoming.length} reviews; ${existing.length} already on file.`);
+    console.log(`Google: ${fetched.totalReviewCount ?? incoming.length} reviews, average ${fetched.averageRating ?? '?'}.`);
+    console.log(`Fetched ${incoming.length}; ${onFile.length} already on file.`);
 
-    let added = 0;
-    let upgraded = 0;
-    let nextId = Math.max(0, ...existing.map((r) => r.id)) + 1;
-
-    for (const candidate of incoming) {
-        if (!candidate.content) continue;
-
-        const match = existing.find((e) => isSameReview(e, candidate));
-
-        if (match) {
-            // Already have it. Take the chance to replace a date we back-derived
-            // from git history with the real timestamp from Google.
-            if (match.precision !== 'exact' && candidate.publishedAt) {
-                match.publishedAt = candidate.publishedAt;
-                match.precision = 'exact';
-                match.googleReviewId = candidate.googleReviewId;
-                upgraded++;
-                console.log(`  upgraded date: ${match.author} -> ${candidate.publishedAt}`);
-            }
-            continue;
-        }
-
-        existing.push({
-            id: nextId,
-            author: candidate.author,
-            source: 'Google',
-            rating: candidate.rating,
-            publishedAt: candidate.publishedAt,
-            precision: 'exact',
-            content: candidate.content,
-            avatarColor: AVATAR_COLOURS[nextId % AVATAR_COLOURS.length],
-            googleReviewId: candidate.googleReviewId,
-        });
-        nextId++;
-        added++;
-        console.log(`  new review: ${candidate.author} (${candidate.rating} stars)`);
-    }
-
-    existing.sort((a, b) => {
-        if (!a.publishedAt && !b.publishedAt) return a.id - b.id;
-        if (!a.publishedAt) return 1;
-        if (!b.publishedAt) return -1;
-        return b.publishedAt.localeCompare(a.publishedAt) || a.id - b.id;
-    });
-
+    const { reviews, added, upgraded, log } = mergeReviews(onFile, incoming);
+    for (const line of log) console.log(`  ${line}`);
     console.log(`\n${added} added, ${upgraded} dates upgraded.`);
 
     if (DRY_RUN) {
         console.log('Dry run, not writing.');
         return;
     }
-
     if (added === 0 && upgraded === 0) {
         console.log('Nothing changed.');
         return;
     }
 
-    writeFileSync(DATA_FILE, JSON.stringify(existing, null, 2) + '\n');
+    writeFileSync(DATA_FILE, JSON.stringify(reviews, null, 2) + '\n');
     console.log(`Wrote ${DATA_FILE}`);
 }
 

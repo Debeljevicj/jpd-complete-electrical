@@ -4,31 +4,20 @@ Reviews live in `data/reviews.json`. A GitHub Action pulls new ones from Google
 every Monday morning, commits them, and Cloudflare rebuilds the site from that
 commit. The site stays fully static, so nothing changes for SEO.
 
-## Status, 23 Sep 2026: this can't work as built
+## Status, 14 Dec 2026: built, waiting on Google
 
-The workflow has failed every Monday since it was added. Disable it with
-`gh workflow disable refresh-reviews.yml` until the route below is built.
-Two separate problems:
+The script now reads the **Business Profile API** as the profile's owner. The
+workflow is **disabled** until the three steps under Setup are done; it failed
+every Monday from August to December and was switched off on 14 Dec to stop
+the failure emails.
 
-1. **Setup was never done.** The repo has no `GOOGLE_PLACES_API_KEY` secret
-   and no `GOOGLE_PLACE_ID` variable, so the script exits at its first check.
-2. **The Places API can't see the JPD listing at all.** The business is a
-   service-area profile with its address hidden. Its Place ID is
-   `ChIJLbCKprmlBYURbYsIZU23upI` (decodes to the CID in the Maps URL,
-   `0x8505a5b9a68ab02d:0x92bab74d65088b6d`). Text search, nearby search and
-   autocomplete all return `ZERO_RESULTS` for it, and Place Details on the ID
-   returns `NOT_FOUND`, while a control listing (Bunnings Mile End) works on the
-   same key. That's the known Places behaviour for hidden-address service-area
-   businesses, so adding a key wouldn't have fixed it.
-
-The supported route for a hidden-address profile is the **Business Profile
-API** (`mybusiness.googleapis.com/v4/accounts/{a}/locations/{l}/reviews`),
-which is the owner's own data: every review, reviewer name, star rating,
-comment and `createTime`, not a five-review sample. It needs Google to approve
-API access for the Cloud project (a form, reviewed within about 14 days) and a
-one-time OAuth consent as the profile owner, with the refresh token stored as a
-GitHub secret. The setup steps below are for the Places route and are kept for
-the record only.
+Why not the Places API, which was the first build: JPD is a service-area
+profile with its address hidden, and Places does not return those. Place ID
+`ChIJLbCKprmlBYURbYsIZU23upI` (the CID in the Maps URL,
+`0x8505a5b9a68ab02d:0x92bab74d65088b6d`) gave `ZERO_RESULTS` on text, nearby
+and autocomplete search and `NOT_FOUND` on Place Details on 23 Sep 2026, while
+a control listing worked on the same key. If the address is ever made visible,
+retest before assuming that still holds.
 
 ## The parts
 
@@ -37,9 +26,11 @@ the record only.
 | `data/reviews.json` | The reviews. Machine-writable, hand-editable. |
 | `lib/reviews.ts` | Types, newest-first sort, and the "October 2026" formatter. |
 | `components/ReviewDate.tsx` | Renders a review's month and year. |
-| `scripts/refresh-reviews.mjs` | Fetches from Google, appends new reviews. |
+| `scripts/refresh-reviews.mjs` | Signs in, fetches every review from Google. |
+| `scripts/reviews-merge.mjs` | The rules: what counts as the same review, what gets added. |
 | `.github/workflows/refresh-reviews.yml` | Runs it weekly. |
 | `test/reviews.test.mjs` | Pins the date formatting and the duplicate matching. |
+| `test/reviews-merge.test.mjs` | Pins the merge rules against sample API reviews. |
 
 ## Why not just read the public reviews page
 
@@ -54,55 +45,62 @@ one:
 - Worst of all it would fail *silently* — work for a fortnight, then a markup
   change stops it and nobody notices the reviews have frozen.
 
-The Places API is the supported route, returns real timestamps, and is free at
-four calls a month.
+The Business Profile API is the supported route, returns real timestamps and
+every review, and is free.
 
 ## Setup (one-off)
 
-**1. Enable the API.** In [Google Cloud Console](https://console.cloud.google.com),
-create a project (or reuse one), then enable **Places API (New)**.
+Uses the Google Cloud project the staff portal already signs in with (project
+number `862649798202`, the digits at the front of its OAuth client id).
 
-**2. Create an API key.** APIs & Services → Credentials → Create credentials →
-API key. Restrict it:
+**1. Ask Google for API access.** Business Profile API access is by
+application. Until it is approved the project's quota is 0 and every call is
+refused. Fill in the "Application for Basic API Access" form at
+<https://support.google.com/business/contact/api_default>, signed in as the
+Google account that owns the Business Profile, quoting the project number
+above. Google emails the outcome; allow a couple of weeks.
 
-- *API restrictions* → restrict to **Places API (New)** only.
-- Leave *Application restrictions* as None. IP restriction is not workable here
-  because GitHub Actions runners have rotating IPs. The API restriction is what
-  limits the damage if the key ever leaks.
+**2. Enable the APIs.** In [Google Cloud Console](https://console.cloud.google.com/apis/library)
+on that project, enable:
 
-**3. Find the Place ID.** Run this from the website repo, not the business one.
-PowerShell has no inline `VAR=value cmd` prefix like bash does, so the key is
-set as its own statement:
+- **My Business Account Management API**
+- **My Business Business Information API**
+- **Google My Business API** (the reviews one; it may only be listed once
+  step 1 is approved)
+
+**3. Sign in once.** From the business repo, not this one, because that is
+where the OAuth client's id and secret are kept:
 
 ```powershell
-cd "C:\Users\Justin\Documents\Projects\jpd-complete-electrical"
-$env:GOOGLE_PLACES_API_KEY = "paste-your-real-key-here"
-npm run refresh-reviews -- --dry-run
+cd "C:\Users\Justin\Documents\Claude\Loacl Session 1\thermal-report"
+node --env-file=.env scripts/google-reviews-auth.js
 ```
 
-With no `GOOGLE_PLACE_ID` set it searches for the business, prints the matches
-and the ID to pin. Check it picked the right listing.
+A browser tab opens. Sign in as the account that owns the Business Profile and
+allow it. The script puts `GBP_REFRESH_TOKEN`, `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` into this repo's GitHub secrets, pins the listing as the
+`GBP_LOCATION` variable, and says plainly if Google is still refusing calls.
+Nothing is printed or written to disk. It can be run before step 1 is approved;
+run it again afterwards if it could not pin the listing.
 
-The key only lives in that terminal window and disappears when you close it.
-Don't paste it into a file in this repo.
+**4. Test, then switch on.** Actions → *Refresh Google reviews* → Run workflow
+with **dry run** ticked (a disabled workflow has to be enabled first:
+`gh workflow enable refresh-reviews.yml`). It reports what it would add without
+committing. If that reads right, run it unticked. From then on it runs itself
+every Monday.
 
-**4. Add them to GitHub.** In the repo → Settings → Secrets and variables →
-Actions:
-
-- **Secret** `GOOGLE_PLACES_API_KEY` — the key.
-- **Variable** `GOOGLE_PLACE_ID` — the ID from step 3. Not a secret; a Place ID
-  is public information.
-
-**5. Test it.** Actions → *Refresh Google reviews* → Run workflow, with
-**dry run** ticked. It will report what it found without committing. If that
-looks right, run it again unticked.
+**If it starts failing later** the log line says why. `invalid_grant` means the
+sign-in was revoked or lapsed: repeat step 3.
 
 ## How it behaves
 
-**It only ever adds.** The Places API returns a maximum of **five** reviews and
-you cannot choose which five. There are 23 on the site, including the long
-detailed ones that do the actual selling, so the script appends new reviews and
-never deletes. The back catalogue is safe.
+**It only ever adds.** A review already on the site is left as written,
+including the ones trimmed with an ellipsis; nothing is deleted or reworded.
+New reviews are added with the reviewer as first name and one initial.
+
+**It does not publish low reviews.** Anything under four stars is listed in the
+run log as "NOT added" and left for a person to decide. A star rating with no
+words is skipped, there is nothing to show.
 
 **Dates are stored as real dates and shown as a month.** The old data hardcoded
 strings like `"1 hour ago"`, which froze on the day they were pasted — one review
@@ -113,7 +111,7 @@ back-derived date can honestly claim.
 
 **Date accuracy is flagged per review** in the `precision` field:
 
-- `exact` — a real timestamp from the Places API.
+- `exact` — a real timestamp from Google.
 - `derived` — back-calculated from the old relative string offset against the
   git commit that added it. Good to within a few days. These upgrade themselves
   to `exact` if that review ever comes back from the API.
