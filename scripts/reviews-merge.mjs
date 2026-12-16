@@ -25,8 +25,9 @@ export function shortName(displayName) {
     const parts = (displayName || '').trim().split(/\s+/).filter(Boolean);
     // Google names an anonymous reviewer "A Google user".
     if (parts.length === 0 || /^a google user$/i.test(parts.join(' '))) return 'Google user';
-    if (parts.length === 1) return parts[0];
-    return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}`;
+    const first = parts[0][0].toUpperCase() + parts[0].slice(1);
+    if (parts.length === 1) return first;
+    return `${first} ${parts[parts.length - 1][0].toUpperCase()}`;
 }
 
 /**
@@ -50,26 +51,43 @@ export function fromBusinessProfile(r) {
     };
 }
 
-/** First words of the review body, which is what actually identifies it. */
-export function textKey(content) {
+/** The words of a review, lower case, with punctuation, emoji and line breaks gone. */
+function words(content) {
     return (content || '')
         .toLowerCase()
+        .replace(/\s+/g, ' ')
         .replace(/[^a-z0-9 ]+/g, '')
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 12)
-        .join(' ');
+        .split(' ')
+        .filter(Boolean);
+}
+
+/** First words of the review body, which is what usually identifies it. */
+export function textKey(content) {
+    return words(content).slice(0, 12).join(' ');
+}
+
+/** How much of the shorter review's wording is also in the longer one, 0 to 1. */
+function overlap(a, b) {
+    const [short, long] = [new Set(words(a)), new Set(words(b))].sort((x, y) => x.size - y.size);
+    if (short.size < 6) return 0; // too few words to tell two people apart
+    return [...short].filter((w) => long.has(w)).length / short.size;
 }
 
 export function isSameReview(existing, incoming) {
     if (existing.googleReviewId && existing.googleReviewId === incoming.googleReviewId) return true;
-    // Two different ids are normally two reviews. Google calls the id encrypted
-    // and does not promise it stays put, so the same person saying the same
-    // thing still counts as one: a changed id must not re-import everything.
-    if (existing.googleReviewId && incoming.googleReviewId && existing.author !== incoming.author) return false;
-    // Reviews imported by hand have no API id, so fall back to the text. The
-    // body is compared on its opening words because the site's copies were
-    // sometimes trimmed with an ellipsis when they were pasted in.
+
+    // The same person saying mostly the same thing. The site's copies were
+    // pasted in by hand: some had a typo fixed, a sentence trimmed from the
+    // middle or a "Great price." put on the front, so the opening words alone
+    // would import them again. Google also calls its id encrypted and does not
+    // promise it stays put, so a changed id has to land here too.
+    const sameAuthor = Boolean(existing.author && incoming.author)
+        && existing.author.toLowerCase() === incoming.author.toLowerCase();
+    if (sameAuthor && overlap(existing.content, incoming.content) >= 0.7) return true;
+
+    // Two different ids from two different people are two reviews.
+    if (existing.googleReviewId && incoming.googleReviewId && !sameAuthor) return false;
+
     const a = textKey(existing.content);
     const b = textKey(incoming.content);
     return Boolean(a && b && (a.startsWith(b) || b.startsWith(a)));

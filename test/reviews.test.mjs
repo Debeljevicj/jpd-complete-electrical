@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { isSameReview } from '../scripts/reviews-merge.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const reviews = JSON.parse(readFileSync(join(ROOT, 'data', 'reviews.json'), 'utf8'));
@@ -92,21 +93,8 @@ test('a review without a date declares itself unknown', () => {
     }
 });
 
-// The refresh script's matcher, reimplemented. This is the part that decides
-// whether a review coming back from an API is one already on the site, and
-// getting it wrong means duplicate reviews on the homepage.
-function textKey(content) {
-    return (content || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '')
-        .split(/\s+/).filter(Boolean).slice(0, 12).join(' ');
-}
-function isSameReview(existing, incoming) {
-    if (existing.googleReviewId && incoming.googleReviewId) {
-        return existing.googleReviewId === incoming.googleReviewId;
-    }
-    const a = textKey(existing.content), b = textKey(incoming.content);
-    return Boolean(a && b && (a.startsWith(b) || b.startsWith(a)));
-}
-
+// The matcher decides whether a review coming back from Google is one already on
+// the site. Getting it wrong means duplicate reviews on the homepage.
 test('an already-imported review is recognised despite a trimmed body', () => {
     // Several reviews were pasted in truncated with an ellipsis. An API returns
     // the full text, and matching on the whole string would re-import them.

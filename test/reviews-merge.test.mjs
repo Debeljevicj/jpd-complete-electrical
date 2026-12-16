@@ -37,7 +37,7 @@ test('only a whole rating from 1 to 5 counts', () => {
 
 test('a reviewer is shown as first name and one initial, like the rest of the site', () => {
     assert.equal(shortName('Daniel Dawson'), 'Daniel D');
-    assert.equal(shortName('  mary anne  o\'brien '), 'mary O');
+    assert.equal(shortName('  mary anne  o\'brien '), 'Mary O');
     assert.equal(shortName('Brad'), 'Brad');
     assert.equal(shortName(''), 'Google user');
 });
@@ -120,4 +120,34 @@ test('two people with the same short review both count', () => {
     const short = (id, displayName) => fromBusinessProfile(apiReview({ reviewId: id, reviewer: { displayName }, comment: 'Great service.' }));
     const { added } = mergeReviews(onFile(), [short('a', 'Kim Lee'), short('b', 'Lou Reed')]);
     assert.equal(added, 2);
+});
+
+// The four the first dry run would have imported twice, 16 Dec 2026.
+for (const [why, author, site, google] of [
+    ['a line break after the first sentence', 'Brad',
+        'Exceptional Service Across All Our Sites! Justin at JDP Electrical has been an invaluable asset to our aged care sites.',
+        '\u2B50\u2B50\u2B50\u2B50\u2B50 Exceptional Service Across All Our Sites!\nJustin at JDP Electrical has been an invaluable asset to our aged care sites.'],
+    ['"Great price." on the front', 'Amy H',
+        'Great price. Fantastic service from start to finish. Communication is always excellent, Justin completed the work to a very high standard.',
+        'Fantastic service from start to finish. Communication is always excellent, Justin completed the work to a very high standard.'],
+    ['a typo fixed', 'Taylor E',
+        'Justin has become our go to Electrician and has done various jobs for us. Big and small.',
+        'Justin has become our go to Electrican and has done various jobs for us. Big and small.'],
+    ['a sentence trimmed from the middle', 'David',
+        'Reliable, honest and great work ethic. Justin did a heap of electrical work for me last year... everything was done to a very high standard.',
+        'Reliable, honest and great work ethic. Justin did a heap of electrical work for me last year. He installed a bunch of down-lights and a couple of ceiling fans. Everything was done to a very high standard.'],
+]) {
+    test(`a review on the site with ${why} is not imported again`, () => {
+        const file = [{ id: 1, author, source: 'Google', rating: 5, publishedAt: '2026-05-20', precision: 'derived', content: site, googleReviewId: null }];
+        const { added, upgraded } = mergeReviews(file, [fromBusinessProfile(apiReview({ reviewer: { displayName: author }, comment: google }))]);
+        assert.equal(added, 0);
+        assert.equal(upgraded, 1);
+    });
+}
+
+test('two reviews by people with the same short name stay two reviews', () => {
+    const file = [{ id: 1, author: 'Jake', source: 'Google', rating: 5, publishedAt: '2026-10-01', precision: 'derived',
+        content: 'Justin has to be the most professional and friendly trades man I have ever had the pleasure of dealing with.', googleReviewId: null }];
+    const { added } = mergeReviews(file, [fromBusinessProfile(apiReview({ reviewer: { displayName: 'Jake' }, comment: 'Great bloke to deal with. Justin is prompt and on time. Service is impeccable' }))]);
+    assert.equal(added, 1);
 });
