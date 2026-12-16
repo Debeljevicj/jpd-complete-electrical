@@ -44,7 +44,7 @@ const a = 'text-navy font-semibold underline hover:text-gold';
 export default function PrivacyPage() {
     return (
         <>
-            <section className="bg-navy text-white py-14 md:py-16">
+            <section className="navy-depth py-14 md:py-16">
                 <div className="container-custom">
                     <div className="max-w-3xl">
                         <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">Privacy Policy</h1>
@@ -72,8 +72,8 @@ export default function PrivacyPage() {
                     <h3 className={h3}>When you send an enquiry</h3>
                     <p className={p}>
                         The <Link href="/contact" className={a}>contact form</Link> asks for your name, phone number
-                        and email, the kind of work, how urgent it is, a description of the job and, if you choose to
-                        say, how you found us. If you call, text or email instead, we keep what you tell us the same
+                        and email, the kind of work, how urgent it is and when you want it done, a description of the job and, if you choose to
+                        say, the address and how you found us. If you call, text or email instead, we keep what you tell us the same
                         way.
                     </p>
 
@@ -141,7 +141,7 @@ export default function PrivacyPage() {
                         needs for its part:
                     </p>
                     <ul className={ul}>
-                        <li><strong>Web3Forms</strong> delivers the contact form to our inbox.</li>
+                        <li><strong>Web3Forms</strong> delivers the contact form to our inbox. Address suggestions on that form come from a list on this site (street names &copy; Government of South Australia, CC BY), so nothing is sent until you press Send.</li>
                         <li><strong>Google</strong> (Google Workspace) for email, documents and our calendar, plus Google Analytics.</li>
                         {clarityEnabled && (
                             <li><strong>Microsoft</strong> runs Clarity, which shows us how the site gets used.</li>

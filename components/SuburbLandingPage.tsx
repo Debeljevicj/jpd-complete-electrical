@@ -7,6 +7,7 @@ import ServicePhotoGrid from './ServicePhotoGrid';
 import RecentJobs from './RecentJobs';
 import InlineCTA from './InlineCTA';
 import ClosingCTA from './ClosingCTA';
+import MoreOnPhone from './MoreOnPhone';
 import SuburbHeroMap from './SuburbHeroMap';
 import { serviceIndex } from '@/data/services';
 import { suburbs as allSuburbs, suburbSlugByName, type Suburb } from '@/data/suburbs';
@@ -106,7 +107,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
             <JsonLdBlocks items={[localService, faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
-            <section className="bg-navy text-white">
+            <section className="navy-depth">
                 <div className="container-custom py-10 md:py-20">
                     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
                         {/*
@@ -115,7 +116,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                           * Free Quote" to ~740px, under the fold once Safari's bars take
                           * their share, and the sticky bar only appears after a scroll.
                           */}
-                        <div className="flex flex-col">
+                        <div className="relative z-10 flex flex-col">
                             <p className="eyebrow eyebrow-on-dark mb-5">
                                 {name} SA {postcode}
                             </p>
@@ -126,12 +127,12 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                             <p className="order-last mt-6 max-w-xl text-base leading-relaxed text-white/75 md:order-none md:mb-8 md:mt-5 md:text-lg">
                                 {intro}
                             </p>
-                            <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-0">
-                                <Link href="/contact" className="pill pill-gold">
-                                    Get a free quote <ArrowRight className="h-4 w-4" />
+                            <div className="mt-6 grid grid-cols-2 gap-3 sm:flex md:mt-0">
+                                <Link href="/contact" className="pill pill-gold phone:px-3">
+                                    <span><span className="phone:hidden">Get a free</span><span className="md:hidden">Free</span> quote</span> <ArrowRight className="h-4 w-4" />
                                 </Link>
-                                <a href={PHONE_HREF} className="pill pill-ghost-dark">
-                                    <Phone className="h-4 w-4 flex-shrink-0" /> {PHONE}
+                                <a href={PHONE_HREF} className="pill pill-ghost-dark phone:px-3">
+                                    <Phone className="h-4 w-4 flex-shrink-0" /> <span className="phone:hidden">{PHONE}</span><span className="md:hidden">Call Justin</span>
                                 </a>
                             </div>
                         </div>
@@ -150,39 +151,40 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
             {/* Local intro */}
             <section className="section-padding bg-white">
                 <div className="container-custom">
-                    <div className="max-w-3xl flow-root">
+                    <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
+                        <div className="relative mx-auto w-full max-w-md lg:order-2 lg:max-w-none lg:self-start">
+                            <div className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl bg-gold/30" aria-hidden />
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl lg:aspect-[4/5]">
+                                <Image
+                                    src="/images/switchboard_fault_finding.webp"
+                                    alt={`Switchboard work by JPD Complete Electrical near ${name}, Adelaide`}
+                                    fill
+                                    sizes="(max-width: 1023px) 448px, 460px"
+                                    loading="lazy"
+                                    className="object-cover"
+                                    style={{ objectPosition: 'center 35%' }}
+                                />
+                            </div>
+                        </div>
+                        <div>
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-6 gold-underline">
                             Your Local {name} Electrician
                         </h2>
-                        {/*
-                          * Square, and floated so the copy wraps around it from sm up.
-                          * It previously sat in a full-width band roughly 3.2:1, which
-                          * cropped this 787x1400 portrait down to a shoulder and a
-                          * forearm. Below sm it stacks full width instead, because a
-                          * 288px float in a 375px viewport leaves a two-word column.
-                          */}
-                        <div className="relative w-full sm:w-64 md:w-72 aspect-square rounded-2xl overflow-hidden shadow-lg mb-6 sm:float-right sm:ml-8 sm:mb-4">
-                            <Image
-                                src="/images/switchboard_fault_finding.webp"
-                                alt={`Switchboard work by JPD Complete Electrical near ${name}, Adelaide`}
-                                fill
-                                sizes="(max-width: 640px) 100vw, 288px"
-                                loading="lazy"
-                                className="object-cover"
-                                style={{ objectPosition: 'center 35%' }}
-                            />
-                        </div>
-                        {local.map((paragraph) => (
-                            <p key={paragraph.slice(0, 40)} className="text-neutral-slate text-lg leading-relaxed mb-4">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed mb-4">{local[0]}</p>
+                        <MoreOnPhone label={`More about ${name}`}>
+                        {local.slice(1).map((paragraph) => (
+                            <p key={paragraph.slice(0, 40)} className="text-neutral-slate text-base md:text-lg leading-relaxed mb-4">
                                 {paragraph}
                             </p>
                         ))}
                         {landmarks.length > 0 && (
-                            <p className="text-neutral-slate text-lg leading-relaxed">
+                            <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                                 We work right across the suburb, including around {landmarks.slice(0, -1).join(', ')} and{' '}
                                 {landmarks[landmarks.length - 1]}.
                             </p>
                         )}
+                        </MoreOnPhone>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -192,10 +194,10 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
               * 7,300px stretch — about nine phone screens — between the hero buttons and
               * the next chance to act. This lands right after the local-relevance copy,
               * which is the earliest point a reader searching "electrician {suburb}" has
-              * what they came for. Gold so it breaks the run of white sections.
+              * what they came for.
               */}
             <InlineCTA
-                tone="gold"
+                after="white"
                 heading={`Need an electrician in ${name}?`}
                 body={
                     slug === 'electrician-wynn-vale'
@@ -211,7 +213,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">
                             Electrical Services in {name}
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             Everything below is work we do in {name} regularly, for homeowners, landlords, builders and
                             small business. Tap any service for detail on what is involved and what drives the price.
                         </p>
@@ -221,13 +223,14 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                 </div>
             </section>
 
-            {/* Second mid-page CTA, after the service grid. On mobile that grid
-                alone is over four screens of scrolling, so a reader who found their job in
-                it should not have to keep going to act on it. */}
-            <InlineCTA
-                heading="Found the job you need doing?"
-                body="Tell us what's going on and we'll give you a straight answer on what it involves and what it costs."
-            />
+            {/* Second mid-page CTA, after the service grid. Not on a phone: the grid is
+                short there now, and the bar along the bottom always has both buttons. */}
+            <div className="phone:hidden">
+                <InlineCTA
+                    heading="Found the job you need doing?"
+                    body="Tell us what's going on and we'll give you a straight answer on what it involves and what it costs."
+                />
+            </div>
 
             {/* What we see locally */}
             <section className="section-padding bg-white">
@@ -236,20 +239,21 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">
                             What We See Most in {name} Homes
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             {name} is {housing.charAt(0).toLowerCase() + housing.slice(1)}. The age of the housing is the
                             single biggest thing that decides what electrical work a street actually needs, and here is
                             what that means in practice.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
                         {localJobs.map((job) => (
-                            <div key={job.title} className="bg-neutral-offwhite rounded-xl p-6">
+                            <div key={job.title} className="card phone:p-4">
                                 <div className="flex items-start gap-3">
                                     <CheckCircle2 className="w-6 h-6 text-gold shrink-0 mt-0.5" />
                                     <div>
-                                        <h3 className="font-bold text-navy mb-2">{job.title}</h3>
+                                        <h3 className="font-bold text-navy mb-1 md:mb-2">{job.title}</h3>
+                                        <MoreOnPhone>
                                         <p className="text-neutral-slate leading-relaxed">{job.body}</p>
                                         {job.link && (
                                             <Link
@@ -259,6 +263,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                                                 {job.link.label} →
                                             </Link>
                                         )}
+                                        </MoreOnPhone>
                                     </div>
                                 </div>
                             </div>
@@ -268,11 +273,19 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
             </section>
 
             {/* Emergency */}
-            <section className="section-padding bg-navy text-white">
+            <section className="section-padding navy-depth mark-right">
                 <div className="container-custom">
-                    <div className="max-w-3xl">
-                        <h2 className="text-2xl md:text-3xl font-bold mb-5">Emergency Electrician in {name}</h2>
-                        <p className="text-lg text-white/85 leading-relaxed mb-4">
+                    <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-6">
+                        <div>
+                            <p className="eyebrow eyebrow-on-dark mb-5">Can&apos;t wait?</p>
+                            <h2 className="display text-4xl md:text-5xl">Emergency Electrician in {name}</h2>
+                            <a href={PHONE_HREF} className="btn btn-gold mt-7 hidden text-lg lg:inline-flex">
+                                <Phone className="w-5 h-5" />
+                                Call {PHONE}
+                            </a>
+                        </div>
+                        <div>
+                        <p className="text-base md:text-lg text-white/85 leading-relaxed mb-4">
                             Some electrical problems can wait until next week and some genuinely can't. If you have lost
                             power completely, have a breaker or safety switch that won't stay on, can smell burning
                             near the switchboard, have a sparking outlet, or have had water get into anything electrical,
@@ -282,20 +295,21 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                             </a>
                             .
                         </p>
-                        <p className="text-lg text-white/85 leading-relaxed mb-4">
+                        <p className="text-base md:text-lg text-white/85 leading-relaxed mb-4">
                             If something is visibly wrong, sparking, smoking or wet, turn the main switch off at the
-                            board first, then call. We would rather you did that than waited for us with a hazard live.
+                            board first, then call.<span className="phone:hidden"> We would rather you did that than waited for us with a hazard live.</span>
                         </p>
-                        <p className="text-lg text-white/85 leading-relaxed mb-8">
+                        <p className="text-base md:text-lg text-white/85 leading-relaxed mb-8 phone:hidden">
                             We're based in Wynn Vale, so {name} is a short drive rather than a trip across town. We will
                             also tell you honestly on the phone whether it needs someone right now or whether it can
                             safely hold until the morning, because a callout you did not need is not a good outcome for
                             either of us.
                         </p>
-                        <a href={PHONE_HREF} className="btn btn-gold text-lg px-8 py-3.5 inline-flex items-center gap-2">
+                        <a href={PHONE_HREF} className="btn btn-gold w-full text-lg sm:w-auto lg:hidden">
                             <Phone className="w-5 h-5" />
                             Call {PHONE}
                         </a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -339,7 +353,7 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">
                             Also Servicing Near {name}
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             {name} sits in the {council} area, and we cover the suburbs around it just as regularly.
                         </p>
                     </div>
@@ -350,14 +364,14 @@ export default function SuburbLandingPage({ suburb }: { suburb: Suburb }) {
                                 <Link
                                     key={area}
                                     href={href}
-                                    className="px-4 py-2 bg-neutral-offwhite rounded-full border border-gray-200 text-sm text-navy font-semibold hover:border-gold hover:text-gold transition-colors"
+                                    className="chip"
                                 >
-                                    Electrician {area}
+                                    <span className="phone:hidden">Electrician&nbsp;</span>{area}
                                 </Link>
                             ) : (
                                 <span
                                     key={area}
-                                    className="px-4 py-2 bg-neutral-offwhite rounded-full border border-gray-200 text-sm text-neutral-slate"
+                                    className="chip"
                                 >
                                     {area}
                                 </span>

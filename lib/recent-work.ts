@@ -194,7 +194,7 @@ export function latestJobs(count = 3): JobReport[] {
         .slice(0, count);
 }
 
-// The three jobs on the home page, picked by hand. Newest-first put a two
+// The jobs in the home page carousel, picked by hand. Newest-first put a two
 // downlight repair there, and Justin asked for more substantial work up front
 // (15 Nov 2026): a switchboard, an EV charger and a partial rewire. To change
 // what the home page shows, change these slugs.
@@ -202,6 +202,15 @@ const HOME_JOBS = [
     'switchboard-rcbos-smoke-alarms-wynn-vale',
     'untethered-ev-charger-wynn-vale',
     'partial-house-rewire-old-cable-kingswood',
+    'switchboard-upgrade-asbestos-ridgehaven',
+    'crystal-chandelier-wall-sconces-bedroom-adelaide-hills',
+    'smart-ev-charger-solar-ready-modbury-heights',
+    'burnt-dryer-powerpoint-lightsview',
+    'bathroom-renovation-electrical-wynn-vale',
+    'outdoor-strip-heaters-alfresco-norwood',
+    'full-switchboard-upgrade-modbury-heights',
+    'tv-wall-mount-above-gas-fireplace-wynn-vale',
+    'outdoor-feature-lighting-redwood-park',
 ];
 
 /**
@@ -209,7 +218,7 @@ const HOME_JOBS = [
  * slug no longer exists, the newest job not already picked takes its place, so
  * the row never comes up short.
  */
-export function homeJobs(count = 3): JobReport[] {
+export function homeJobs(count = HOME_JOBS.length): JobReport[] {
     const picked = HOME_JOBS.map((slug) => jobReports.find((j) => j.slug === slug)).filter((j): j is JobReport => Boolean(j));
     const fill = latestJobs(jobReports.length).filter((j) => !picked.includes(j));
     return [...picked, ...fill].slice(0, count);

@@ -31,13 +31,14 @@ export default function ServicesPage() {
     return (
         <>
             {/* Hero */}
-            <section className="bg-navy text-white py-20">
-                <div className="container-custom text-center">
-                    <h1 className="text-4xl md:text-6xl font-bold mb-4">Electrical Services in Adelaide</h1>
+            <section className="navy-depth py-10 md:py-20">
+                <div className="container-custom">
+                    <p className="eyebrow eyebrow-on-dark mb-5">What we do</p>
+                    <h1 className="display mb-4 max-w-3xl text-4xl md:text-7xl">Electrical Services in Adelaide</h1>
                     <p className="text-xl text-gold">Comprehensive Electrical Work for Homes & Businesses</p>
                     {/* This hero had no way to act at all; the first call or quote link
                         was the closing band, a dozen screens down on a phone. */}
-                    <div className="grid grid-cols-2 sm:flex sm:flex-row sm:justify-center gap-3 sm:gap-4 mt-8 max-w-md sm:max-w-none mx-auto">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4 mt-8 max-w-md sm:max-w-none">
                         <a
                             href="tel:0435006420"
                             className="btn btn-gold text-sm sm:text-base md:text-lg px-3 sm:px-6 md:px-8 py-3 inline-flex items-center justify-center gap-2"
@@ -48,7 +49,7 @@ export default function ServicesPage() {
                         </a>
                         <Link
                             href="/contact"
-                            className="btn btn-outline border-white text-white hover:bg-white hover:text-navy text-sm sm:text-base md:text-lg px-3 sm:px-6 md:px-8 py-3"
+                            className="btn btn-glass text-sm sm:text-base md:text-lg px-3 sm:px-6 md:px-8 py-3"
                         >
                             Get a Free Quote
                         </Link>
@@ -63,21 +64,21 @@ export default function ServicesPage() {
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">
                             What We Do, In Detail
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             Each of these has its own page covering what the job actually involves, what drives the
                             price, and the questions we get asked most. No headline figures that turn into something
                             else once we're on site.
                         </p>
                     </div>
                     <ServicePhotoGrid />
-                    <p className="text-neutral-slate text-lg leading-relaxed mt-8">
+                    <p className="text-neutral-slate text-base md:text-lg leading-relaxed mt-8">
                         Want to see the work first? Here are{' '}
                         <Link href="/recent-work/switchboard-upgrades" className={inlineLink}>
                             real switchboard upgrades across Adelaide
                         </Link>
                         , with photos before and after.
                     </p>
-                    <p className="text-neutral-slate text-lg leading-relaxed mt-4">
+                    <p className="text-neutral-slate text-base md:text-lg leading-relaxed mt-4">
                         Want the local version? We're based in{' '}
                         <Link href="/electrician-wynn-vale" className={inlineLink}>
                             Wynn Vale
@@ -110,10 +111,10 @@ export default function ServicesPage() {
             {/* Quick Nav - Mobile Only */}
             <div className="lg:hidden sticky top-[72px] z-40 bg-white border-b border-gray-200 shadow-sm overflow-x-auto">
                 <div className="flex whitespace-nowrap p-4 gap-4">
-                    <a href="#residential" className="px-4 py-2 bg-neutral-offwhite rounded-full text-sm font-bold text-navy hover:bg-gold hover:text-navy transition-colors">Residential</a>
-                    <a href="#commercial" className="px-4 py-2 bg-neutral-offwhite rounded-full text-sm font-bold text-navy hover:bg-gold hover:text-navy transition-colors">Commercial</a>
-                    <a href="#medical" className="px-4 py-2 bg-neutral-offwhite rounded-full text-sm font-bold text-navy hover:bg-gold hover:text-navy transition-colors">Medical</a>
-                    <a href="#maintenance" className="px-4 py-2 bg-neutral-offwhite rounded-full text-sm font-bold text-navy hover:bg-gold hover:text-navy transition-colors">Maintenance</a>
+                    <a href="#residential" className="chip">Residential</a>
+                    <a href="#commercial" className="chip">Commercial</a>
+                    <a href="#medical" className="chip">Medical</a>
+                    <a href="#maintenance" className="chip">Maintenance</a>
                 </div>
             </div>
 
@@ -121,42 +122,48 @@ export default function ServicesPage() {
             <section id="residential" className="section-padding bg-white scroll-mt-20">
                 <div className="container-custom">
                     <SectionHeading>Residential Services</SectionHeading>
-                    <p className="text-neutral-slate text-lg mb-8 max-w-3xl">
+                    <p className="text-neutral-slate text-base md:text-lg mb-8 max-w-3xl">
                         From simple repairs to complete home rewiring, we provide comprehensive electrical
                         services for homeowners. Specialising in switchboard upgrades, safety switches, and energy-efficient solutions.
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
                         <ServiceCard
+                            compact
                             icon={<Lightbulb className="w-8 h-8" />}
                             title="Downlights & Feature Lighting"
                             description="We use laser levels for perfect alignment. Expert installation of pendants, task lighting, and kitchen renovation lighting."
                             variant="residential"
                         />
                         <ServiceCard
+                            compact
                             icon={<Plug className="w-8 h-8" />}
                             title="Powerpoints & Switches"
                             description="New powerpoints, oven installs, and induction cooktop connections. We ensure your kitchen renovation has the power it needs."
                             variant="residential"
                         />
                         <ServiceCard
+                            compact
                             icon={<Fan className="w-8 h-8" />}
                             title="Ceiling & Exhaust Fans"
                             description="Expert installation of ceiling fans and exhaust fans. Perfect for bathrooms and living areas."
                             variant="residential"
                         />
                         <ServiceCard
+                            compact
                             icon={<Wrench className="w-8 h-8" />}
                             title="Shed Power & Fitouts"
                             description="Complete shed electrical fitouts, including lighting, power, and sub-mains. Turn your shed into a functional workspace."
                             variant="residential"
                         />
                         <ServiceCard
+                            compact
                             icon={<Gauge className="w-8 h-8" />}
                             title="Switchboard Upgrades"
                             description="Upgrade outdated switchboards to modern, compliant installations with RCBOs and full safety protection to Australian Standards."
                             variant="residential"
                         />
                         <ServiceCard
+                            compact
                             icon={<Zap className="w-8 h-8" />}
                             title="Pool & Outdoor Electrical"
                             description="Safe power for swimming pools, spas, and garden lighting. We ensure all outdoor wiring meets strict safety standards."
@@ -170,42 +177,48 @@ export default function ServicesPage() {
             <section id="commercial" className="section-padding bg-neutral-offwhite scroll-mt-20">
                 <div className="container-custom">
                     <SectionHeading>Commercial & Builder Services</SectionHeading>
-                    <p className="text-neutral-slate text-lg mb-8 max-w-3xl">
+                    <p className="text-neutral-slate text-base md:text-lg mb-8 max-w-3xl">
                         Trusted by builders and property managers across Adelaide. We provide reliable
                         electrical fit-outs, compliance testing, and maintenance with zero stress.
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
                         <ServiceCard
+                            compact
                             icon={<Building2 className="w-8 h-8" />}
                             title="Builder Electrical Services"
                             description="Reliable communication and scheduling coordination. We work efficiently to keep projects on track and avoid holding up other trades."
                             variant="commercial"
                         />
                         <ServiceCard
+                            compact
                             icon={<Wrench className="w-8 h-8" />}
                             title="Property Maintenance"
                             description="Flexible access for Property Managers. We can be trusted with lock boxes and tenant communication."
                             variant="commercial"
                         />
                         <ServiceCard
+                            compact
                             icon={<Home className="w-8 h-8" />}
                             title="Aged Care Facilities"
                             description="Specialised electrical services for aged care and healthcare providers with compliance expertise."
                             variant="commercial"
                         />
                         <ServiceCard
+                            compact
                             icon={<AlertCircle className="w-8 h-8" />}
                             title="Smoke Alarm Compliance"
                             description="Installation and testing of hard-wired smoke alarms. We ensure compliance with SA legislation."
                             variant="commercial"
                         />
                         <ServiceCard
+                            compact
                             icon={<Calendar className="w-8 h-8" />}
                             title="RCD Testing Adelaide"
                             description="Comprehensive RCD testing schedules and compliance reporting for multi-unit properties, commercial buildings, and NDIS housing."
                             variant="commercial"
                         />
                         <ServiceCard
+                            compact
                             icon={<Zap className="w-8 h-8" />}
                             title="Commercial Wiring"
                             description="Complete commercial wiring services, data cabling, and 3-phase power upgrades."
@@ -219,12 +232,12 @@ export default function ServicesPage() {
             <section id="medical" className="section-padding bg-white scroll-mt-20">
                 <div className="container-custom">
                     <SectionHeading>Medical & Disability Housing Services</SectionHeading>
-                    <p className="text-neutral-slate text-lg mb-8 max-w-3xl">
+                    <p className="text-neutral-slate text-base md:text-lg mb-8 max-w-3xl">
                         Specialised electrical services for medical clinics and disability housing with a focus on safety and compliance.
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="card group transition-all duration-300 border bg-slate-50 border-slate-200 hover:shadow-lg hover:border-navy/30">
-                            <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4 transition-colors duration-300 bg-slate-800 group-hover:bg-navy">
+                        <div className="card group transition-all duration-300 ">
+                            <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4 transition-colors duration-300 bg-navy">
                                 <HeartPulse className="w-8 h-8 text-gold group-hover:text-white transition-colors duration-300" />
                             </div>
                             <h3 className="text-2xl font-bold text-navy mb-3">Medical Clinic Electrical</h3>
@@ -247,8 +260,8 @@ export default function ServicesPage() {
                                 </li>
                             </ul>
                         </div>
-                        <div className="card group transition-all duration-300 border bg-slate-50 border-slate-200 hover:shadow-lg hover:border-navy/30">
-                            <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4 transition-colors duration-300 bg-slate-800 group-hover:bg-navy">
+                        <div className="card group transition-all duration-300 ">
+                            <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4 transition-colors duration-300 bg-navy">
                                 <Home className="w-8 h-8 text-gold group-hover:text-white transition-colors duration-300" />
                             </div>
                             <h3 className="text-2xl font-bold text-navy mb-3">Disability Housing Services</h3>
@@ -279,33 +292,37 @@ export default function ServicesPage() {
             <section id="maintenance" className="section-padding bg-neutral-offwhite scroll-mt-20">
                 <div className="container-custom">
                     <SectionHeading>Electrical Maintenance &amp; Safety</SectionHeading>
-                    <p className="text-neutral-slate text-lg mb-8 max-w-3xl">
+                    <p className="text-neutral-slate text-base md:text-lg mb-8 max-w-3xl">
                         Scheduled electrical maintenance, RCD testing, and thermal imaging inspections for residential, commercial, and medical properties. Keep your electrical systems safe, compliant, and reliable with our preventative service programs.
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
                         <ServiceCard
+                            compact
                             icon={<Shield className="w-8 h-8" />}
                             title="Safety Inspections"
                             description="Comprehensive electrical safety checks for homes and businesses."
                         />
                         <ServiceCard
+                            compact
                             icon={<Thermometer className="w-8 h-8" />}
                             title="Thermal Imaging Inspections"
                             description="Thermal imaging scans of switchboards and circuits to catch loose connections, overheating, and fire risks before they cause a failure — ideal for compliance reporting."
                         />
                         <ServiceCard
+                            compact
                             icon={<AlertCircle className="w-8 h-8" />}
                             title="Smoke Alarms"
                             description="Installation, testing, and replacement of hard-wired smoke alarms."
                         />
                         <ServiceCard
+                            compact
                             icon={<Zap className="w-8 h-8" />}
                             title="Surge Protection"
                             description="Protect your valuable electronics with whole-house surge protection."
                         />
                     </div>
                     <div className="text-center mt-8">
-                        <Button href="/contact" variant="gold" className="text-lg px-8 py-4">
+                        <Button href="/contact" variant="gold" className="text-base md:text-lg px-5 md:px-8 py-3 md:py-4">
                             Contact Now to Discuss Your Service Schedule
                         </Button>
                     </div>

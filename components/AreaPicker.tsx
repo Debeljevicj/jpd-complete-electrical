@@ -80,7 +80,7 @@ export default function AreaPicker({ suburbs }: { suburbs: AreaSuburb[] }) {
 
     return (
         <div className="grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
-            <div>
+            <div className="relative z-10">
                 <p className="eyebrow eyebrow-on-dark mb-5">Based in Wynn Vale SA 5127</p>
                 <h1 className="display text-4xl md:text-6xl">Electrician Near Me in Adelaide&apos;s North-East</h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
@@ -90,7 +90,7 @@ export default function AreaPicker({ suburbs }: { suburbs: AreaSuburb[] }) {
                 </p>
 
                 {/* The picked suburb. aria-live so a tap on the map is announced. */}
-                <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-6" aria-live="polite">
+                <div className="mt-8 rounded-2xl border border-white/15 bg-navy/70 p-5 shadow-[0_24px_40px_-24px_rgba(0,20,34,0.9)] md:p-6" aria-live="polite">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <label htmlFor="area-suburb" className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                             Your area
@@ -139,6 +139,7 @@ export default function AreaPicker({ suburbs }: { suburbs: AreaSuburb[] }) {
                     title={`Map of Adelaide's north-eastern suburbs with ${suburb.name} highlighted`}
                     selected={suburb.name}
                     onSelect={(name) => pick(name)}
+                    raised
                 />
                 <p className="mt-2 text-xs text-white/55">Tap a suburb to switch to it.</p>
                 <MapCredit className="mt-1 text-white/35" />

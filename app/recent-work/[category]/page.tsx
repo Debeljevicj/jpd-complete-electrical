@@ -88,7 +88,7 @@ export default function RecentWorkCategoryPage({ params }: Props) {
                 dangerouslySetInnerHTML={{ __html: jsonLd(listSchema) }}
             />
 
-            <section className="bg-navy text-white py-14 md:py-20">
+            <section className="navy-depth py-14 md:py-20">
                 <div className="container-custom">
                     <Link
                         href="/recent-work"
@@ -102,7 +102,7 @@ export default function RecentWorkCategoryPage({ params }: Props) {
                             <ServiceIcon name={category.icon} className="w-7 h-7" />
                         </div>
                         <div>
-                            <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+                            <h1 className="display text-4xl md:text-6xl mb-4">
                                 {category.h1 ?? category.name}
                             </h1>
                             <p className="text-gray-300 leading-relaxed">{category.intro}</p>
@@ -119,7 +119,7 @@ export default function RecentWorkCategoryPage({ params }: Props) {
                                 </a>
                                 <Link
                                     href="/contact"
-                                    className="btn btn-outline border-white text-white hover:bg-white hover:text-navy text-sm sm:text-base px-3 sm:px-6 py-3"
+                                    className="btn btn-glass text-sm sm:text-base px-3 sm:px-6 py-3"
                                 >
                                     Get a Free Quote
                                 </Link>

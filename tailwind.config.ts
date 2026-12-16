@@ -18,7 +18,7 @@ const config: Config = {
                     dark: '#B08F3F',
                 },
                 neutral: {
-                    offwhite: '#F8F9FA',
+                    offwhite: '#F7F5F0',
                     slate: '#4A4F57',
                 },
                 warm: {
@@ -30,6 +30,8 @@ const config: Config = {
             // asking for the desktop site, or a tablet on its side, is wide but has
             // nothing to hover with. Used for the review-star hover cards.
             screens: {
+                // Phone only. max-md: isn't available once a raw screen is in the list.
+                phone: { raw: '(max-width: 767px)' },
                 'can-hover': { raw: '(min-width: 1024px) and (hover: hover) and (pointer: fine)' },
             },
             fontFamily: {

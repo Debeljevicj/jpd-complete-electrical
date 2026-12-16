@@ -43,7 +43,7 @@ export default function ReviewsPage() {
     return (
         <>
             {/* Hero: the count, and one star per review */}
-            <section className="bg-navy text-white">
+            <section className="navy-depth z-10 [overflow:clip_visible]">
                 <div className="container-custom py-14 md:py-24">
                     <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-16">
                         <div>

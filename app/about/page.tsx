@@ -1,3 +1,5 @@
+import YearsExperience from '@/components/YearsExperience';
+import { yearsExperience } from '@/lib/experience';
 import Image from 'next/image';
 import ClosingCTA from '@/components/ClosingCTA';
 import { shareMeta } from '@/lib/share';
@@ -57,7 +59,7 @@ export default function AboutPage() {
                 full-bleed background: as a background it was cropped by whatever
                 shape the window was, which put the face dead centre with the top
                 of the head cut off. In a frame it is the same crop on every screen. */}
-            <section className="bg-navy text-white">
+            <section className="navy-depth">
                 <div className="container-custom py-10 md:py-20">
                     <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[6fr_5fr] md:gap-16">
                         <div>
@@ -91,7 +93,7 @@ export default function AboutPage() {
                 <div className="container-custom py-14 md:py-24">
                     <div className="mx-auto max-w-5xl">
                         <p className="display max-w-4xl text-3xl leading-tight text-navy md:text-5xl md:leading-[1.12]">
-                            With 7+ years of experience in the electrical industry, I founded JPD Complete Electrical with a
+                            With <YearsExperience built={yearsExperience()} /> years of experience in the electrical industry, I founded JPD Complete Electrical with a
                             simple mission: to provide honest, reliable electrical services that exceed expectations.
                         </p>
                         <div className="mt-10 grid items-center gap-8 md:mt-14 md:grid-cols-[2fr_3fr] md:gap-16">
@@ -175,7 +177,7 @@ export default function AboutPage() {
             </section>
 
             {/* The pattern in the reviews */}
-            <section className="bg-navy text-white">
+            <section className="navy-depth">
                 <div className="container-custom py-14 md:py-24">
                     <div className="mx-auto max-w-5xl">
                         <div className="grid gap-5 md:grid-cols-2 md:items-end md:gap-16">

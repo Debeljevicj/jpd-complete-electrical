@@ -119,11 +119,11 @@ export default function ContactPage() {
             </section>
 
             {/* Emergency. The form's "Is it an emergency?" link lands here. */}
-            <section id="emergency" className="scroll-mt-28 bg-navy text-white">
+            <section id="emergency" className="scroll-mt-28 navy-depth">
                 <div className="container-custom py-14 md:py-24">
                     <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-16">
                         <figure>
-                            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy">
+                            <div className="relative aspect-[4/3] md:aspect-[4/5] overflow-hidden rounded-2xl bg-navy">
                                 <Image
                                     src="/images/burnt_main_switch_tea_tree_gully.webp"
                                     alt="Burnt and melted main switch inside an old switchboard"
@@ -176,7 +176,7 @@ export default function ContactPage() {
                                 </Link>
                                 .
                             </p>
-                            <div className="mt-8 border-t border-navy/10 pt-6">
+                            <div className="mt-8 border-t border-navy/10 pt-6 phone:hidden">
                                 <h3 className="font-heading text-lg font-semibold text-navy">Where We Work</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-neutral-slate">
                                     All of Adelaide. These are the suburbs we&apos;re in most often, each with a page on the

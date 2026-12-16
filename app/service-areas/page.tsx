@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import AreaPicker from '@/components/AreaPicker';
 import ClosingCTA from '@/components/ClosingCTA';
+import MoreOnPhone from '@/components/MoreOnPhone';
 import TrustBadges from '@/components/TrustBadges';
 import Accordion from '@/components/Accordion';
 import ServicePhotoGrid from '@/components/ServicePhotoGrid';
@@ -91,7 +92,7 @@ export default function ServiceAreasPage() {
             <JsonLdBlocks items={[areaSchema, faqSchema]} />
 
             {/* Hero: the map, and the suburb the visitor picked (components/AreaPicker.tsx) */}
-            <section className="bg-navy text-white">
+            <section className="navy-depth">
                 <div className="container-custom py-10 md:py-20">
                     <div className="mx-auto max-w-6xl">
                         <AreaPicker
@@ -110,26 +111,30 @@ export default function ServiceAreasPage() {
             {/* Why local matters */}
             <section className="section-padding bg-white">
                 <div className="container-custom">
-                    <div className="max-w-3xl">
-                        <h2 className="display mb-6 text-3xl text-navy md:text-5xl">
+                    <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-6">
+                        <h2 className="display gold-underline self-start text-3xl text-navy md:text-5xl">
                             Why &ldquo;Near Me&rdquo; Actually Matters With Electrical Work
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed mb-4">
+                        <div>
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed mb-4">
                             Plenty of electrical companies advertise across all of Adelaide. That's fine for a booked
                             job weeks out. It's much less fine when your power has gone off on a Thursday night, or
                             when a tenant is waiting and the property manager needs it done this week.
                         </p>
-                        <p className="text-neutral-slate text-lg leading-relaxed mb-4">
+                        <MoreOnPhone>
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed mb-4">
                             We work a tight patch on purpose. Almost everything we do sits inside the City of Tea Tree
                             Gully or right on its edge, which means shorter drives, no travel padding in the price, and
                             a realistic answer when you ask how soon we can be there.
                         </p>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             It also means we know the housing. The switchboard in a 1970s Hope Valley home is a known
                             quantity. So is the full-but-serviceable board in a 1990s Greenwith house that now needs an
                             EV charger on it. That's the difference between an electrician who works in your suburb and
                             one who's visiting it.
                         </p>
+                        </MoreOnPhone>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -141,36 +146,36 @@ export default function ServiceAreasPage() {
                         <h2 className="display mb-4 text-3xl text-navy md:text-5xl">
                             Suburbs We Cover
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             Fifteen suburbs, around 85,000 people, and fourteen of them in one council area. Pick yours
                             for local detail on the housing stock and the work that actually comes up there.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-5">
                         {suburbs.map((suburb) => (
                             <Link
                                 key={suburb.slug}
                                 href={`/${suburb.slug}`}
-                                className="card group hover:border-gold hover:shadow-md transition-all"
+                                className="card group hover:border-gold hover:shadow-md transition-all phone:rounded-xl phone:px-3.5 phone:py-3"
                             >
-                                <div className="flex items-center justify-between mb-2">
-                                    <h3 className="font-bold text-navy text-lg group-hover:text-gold transition-colors">
+                                <div className="flex items-center justify-between md:mb-2">
+                                    <h3 className="font-bold text-navy text-[15px] md:text-lg group-hover:text-gold transition-colors">
                                         {suburb.name}
                                     </h3>
-                                    <span className="text-xs font-semibold text-neutral-slate bg-neutral-offwhite px-2 py-1 rounded">
+                                    <span className="phone:hidden text-xs font-semibold text-neutral-slate bg-neutral-offwhite px-2 py-1 rounded">
                                         {suburb.postcode}
                                     </span>
                                 </div>
-                                <p className="text-sm text-neutral-slate leading-snug mb-3">{suburb.housing}</p>
-                                <span className="inline-flex items-center gap-1 text-sm font-bold text-navy group-hover:text-gold">
+                                <p className="phone:hidden text-sm text-neutral-slate leading-snug mb-3">{suburb.housing}</p>
+                                <span className="phone:hidden inline-flex items-center gap-1 text-sm font-bold text-navy group-hover:text-gold">
                                     Electrician {suburb.name} <ArrowRight className="w-4 h-4" />
                                 </span>
                             </Link>
                         ))}
                     </div>
 
-                    <p className="text-neutral-slate text-lg leading-relaxed mt-8 max-w-3xl">
+                    <p className="text-neutral-slate text-base md:text-lg leading-relaxed mt-8 max-w-3xl">
                         Just outside that list? We regularly work in Surrey Downs, Salisbury Heights, Modbury North and
                         Modbury Heights, Yatala Vale, Para Vista, Valley View, Dernancourt and Athelstone as well. Call
                         and ask rather than assuming.
@@ -185,7 +190,7 @@ export default function ServiceAreasPage() {
                         <h2 className="display mb-4 text-3xl text-navy md:text-5xl">
                             What We Do Across the Area
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             Residential, small commercial, rentals and trade work for builders. Everything below is work
                             we do week in, week out across these suburbs.
                         </p>

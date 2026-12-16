@@ -27,7 +27,7 @@
   }
 
   .section-padding {
-    @apply py-8 md:py-16;
+    @apply py-12 md:py-16;
   }
 
   .gold-underline {
@@ -39,20 +39,146 @@
     @apply absolute bottom-0 left-0 w-20 h-1 bg-gold;
   }
 
+  /*
+   * Every button on the site, in the "Switch" style Justin picked from five
+   * (Dec 2026): flat colour on a solid edge, and it pushes down when pressed.
+   * Deliberately no gradients, no blurred shadows and no full pills: he said
+   * those looked AI made. A colour sets --edge, the part underneath.
+   */
+  .btn,
+  .pill {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 4px 0 var(--edge);
+    transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.15s;
+  }
+
+  .btn:hover,
+  .pill:hover {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 var(--edge);
+  }
+
+  .btn:active,
+  .pill:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+
+  .btn:focus-visible,
+  .pill:focus-visible {
+    outline: 3px solid #3b9bd1;
+    outline-offset: 3px;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-bold transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-6 py-3;
   }
 
-  .btn-primary {
-    @apply bg-navy text-white hover:bg-navy-deep hover:shadow-lg;
+  .btn-gold,
+  .pill-gold {
+    @apply bg-gold text-navy;
+    --edge: #94742a;
   }
 
-  .btn-gold {
-    @apply bg-gold text-navy hover:bg-gold-dark hover:shadow-lg;
+  .btn-primary,
+  .pill-navy {
+    @apply bg-[#0B5680] text-white;
+    --edge: #002c45;
   }
 
-  .btn-outline {
-    @apply border-2 border-navy text-navy hover:bg-navy hover:text-white;
+  .btn-outline,
+  .pill-ghost-light {
+    @apply border-[1.5px] border-navy bg-white text-navy;
+    --edge: #003b5c;
+  }
+
+  .btn-glass,
+  .pill-ghost-dark {
+    @apply border-[1.5px] border-white bg-navy text-white;
+    --edge: #ffffff;
+  }
+
+  /* Sits on navy on a phone and on white from xl, where the hero turns over. */
+  .pill-hero {
+    @apply pill-ghost-dark xl:pill-ghost-light;
+  }
+
+  /* Small links and filters: suburbs, jump links. The same family, without the edge. */
+  .chip {
+    @apply inline-flex min-h-[42px] items-center rounded-lg border-[1.5px] border-navy/20 bg-white px-4 text-sm font-semibold text-navy transition-colors duration-150;
+  }
+
+  a.chip:hover,
+  button.chip:hover {
+    @apply border-navy bg-navy text-white;
+  }
+
+  .chip.chip-on {
+    @apply border-navy bg-navy text-white;
+  }
+
+  /*
+   * Brand navy with depth: a lighter blue glow, the JPD mark, and the gold
+   * curve from the home page hero. Every navy band uses it. Built from
+   * backgrounds and pseudo-elements, so it's one class with no extra markup.
+   */
+  .navy-depth {
+    @apply relative isolate text-white;
+    overflow: clip;
+    background: radial-gradient(70% 110% at 78% 45%, #0e5f8a 0%, rgba(14, 95, 138, 0) 75%), #003b5c;
+  }
+
+  .navy-depth::before {
+    content: '';
+    @apply pointer-events-none absolute;
+    z-index: -1;
+    left: -3rem;
+    bottom: -2rem;
+    width: min(44rem, 95%);
+    aspect-ratio: 488 / 188;
+    background: url('/jpd-mark.png') left bottom / contain no-repeat;
+    filter: brightness(0) invert(1);
+    opacity: 0.055;
+  }
+
+  .navy-depth.mark-right::before {
+    left: auto;
+    right: -3rem;
+    background-position: right bottom;
+  }
+
+  .navy-depth::after {
+    content: '';
+    @apply pointer-events-none absolute;
+    z-index: -1;
+    top: -1px;
+    right: -1px;
+    width: 30%;
+    height: 3rem;
+    border: solid rgba(205, 168, 77, 0.75);
+    border-width: 0 0 1px 1px;
+    border-bottom-left-radius: 3rem;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  /* No room for the curve on a phone: it ran into the headings. */
+  @media (max-width: 767px) {
+    .navy-depth::after {
+      content: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .navy-depth::after {
+      width: 26rem;
+      max-width: 48%;
+      height: 7.5rem;
+      border-bottom-left-radius: 7rem;
+    }
+  }
+
+  .navy-depth.no-curve::after {
+    content: none;
   }
 
   /* Small gold label with a rule in front of it, above a fold's heading. */
@@ -76,23 +202,17 @@
   }
 
   .pill {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200 whitespace-nowrap;
-  }
-
-  .pill-gold {
-    @apply bg-gold text-navy hover:bg-gold-dark;
-  }
-
-  .pill-ghost-dark {
-    @apply border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
-  }
-
-  .pill-ghost-light {
-    @apply border border-navy/20 text-navy hover:border-navy/50 hover:bg-navy/5;
+    @apply min-h-[48px] px-6 text-[15px] whitespace-nowrap;
   }
 
   .card {
-    @apply bg-white p-5 md:p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100;
+    @apply rounded-2xl border border-navy/[0.07] bg-white p-5 transition-all duration-300 md:p-6;
+    box-shadow: 0 1px 2px rgba(0, 59, 92, 0.06), 0 14px 28px -18px rgba(0, 59, 92, 0.4);
+  }
+
+  a.card:hover,
+  .card.group:hover {
+    box-shadow: 0 1px 2px rgba(0, 59, 92, 0.06), 0 24px 40px -20px rgba(0, 59, 92, 0.55);
   }
 
   /*

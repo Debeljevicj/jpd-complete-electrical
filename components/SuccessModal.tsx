@@ -95,7 +95,7 @@ export default function SuccessModal({ isOpen, onClose, urgency }: SuccessModalP
                     {content.showPhone && (
                         <a
                             href="tel:0435006420"
-                            className="inline-flex items-center justify-center gap-3 bg-gold text-navy font-bold py-4 px-8 rounded-lg text-xl mb-4 hover:bg-yellow-400 transition-colors w-full"
+                            className="btn btn-gold px-8 py-4 text-xl mb-4 w-full"
                         >
                             <Phone className="w-6 h-6" />
                             0435 006 420

@@ -36,6 +36,8 @@ interface SuburbMapProps {
     /** Label size, as a multiple of the default. Below 1 where a count is added to every name. */
     labelScale?: number;
     className?: string;
+    /** Home page look: no panel, suburbs lifted off the background, distance rings out from Wynn Vale. */
+    raised?: boolean;
     /** For screen readers: what this map is showing. */
     title: string;
 }
@@ -58,6 +60,7 @@ export default function SuburbMap({
     onSelect,
     labelScale = 1,
     className = '',
+    raised = false,
     title,
 }: SuburbMapProps) {
     const framed = suburbShapes.filter((s) => frame.includes(s.name));
@@ -72,6 +75,9 @@ export default function SuburbMap({
     const h = y1 - y0;
     const fontSize = (Math.max(w, h) / 44) * labelScale;
     const home = suburbShapes.find((s) => s.name === 'Wynn Vale');
+
+    // With no panel to cut them off, suburbs outside the frame would run under the text beside the map.
+    const drawn = raised ? suburbShapes.filter((s) => s.cx > x0 && s.cx < x1 && s.cy > y0 && s.cy < y1) : suburbShapes;
 
     const isNamed = (name: string) => named.includes(name);
     const labelFor = (name: string) => labels?.[name] ?? ((labelled ?? named).includes(name) ? name : null);
@@ -143,11 +149,13 @@ export default function SuburbMap({
     return (
         <svg
             viewBox={`${x0} ${y0} ${w} ${h}`}
-            className={`block w-full h-auto rounded-2xl bg-navy-deep ${className}`}
+            className={`block w-full h-auto ${raised ? 'overflow-visible' : 'rounded-2xl bg-navy-deep'} ${className}`}
             role="img"
             aria-label={title}
         >
-            {suburbShapes.map((s) => {
+            {raised && home && <Rings cx={home.cx} cy={home.cy} size={fontSize} />}
+            <g style={raised ? { filter: 'drop-shadow(0 14px 18px rgba(0, 20, 34, 0.55))' } : undefined}>
+            {drawn.map((s) => {
                 const gold = selected === s.name ? 1 : lit[s.name] ?? 0;
                 const href = hrefs[s.name];
                 const clickable = Boolean(href || (onSelect && isNamed(s.name)));
@@ -184,6 +192,7 @@ export default function SuburbMap({
                     shape
                 );
             })}
+            </g>
 
             {home && (
                 <g pointerEvents="none">
@@ -206,13 +215,36 @@ export default function SuburbMap({
                         fill={gold > 0.55 && (selected === name || litColor === '#CDA84D') ? '#003B5C' : '#fff'}
                         style={{ transition: 'fill 500ms ease' }}
                         pointerEvents="none"
-                        className="font-heading"
+                        className={`font-heading ${raised && !isNamed(name) ? 'phone:hidden' : ''}`}
                     >
                         {text}
                     </text>
                 );
             })}
         </svg>
+    );
+}
+
+/** Rings every 5 km out from Wynn Vale, drawn behind the suburbs. */
+function Rings({ cx, cy, size }: { cx: number; cy: number; size: number }) {
+    const perKm = SCALE / 111;
+    return (
+        <g pointerEvents="none" aria-hidden>
+            {[5, 10, 15].map((km, i) => (
+                <circle
+                    key={km}
+                    cx={cx}
+                    cy={cy}
+                    r={km * perKm}
+                    fill="#1878AB"
+                    fillOpacity={0.1}
+                    stroke={i === 0 ? '#CDA84D' : '#fff'}
+                    strokeOpacity={[0.55, 0.28, 0.16][i]}
+                    strokeWidth={size * 0.07}
+                    strokeDasharray={`${size * 0.35} ${size * 0.35}`}
+                />
+            ))}
+        </g>
     );
 }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 export interface AccordionItem {
     question: string;
@@ -29,28 +29,39 @@ export default function Accordion({ items, defaultOpen = 0 }: AccordionProps) {
     const uid = useId();
 
     return (
-        <div className="space-y-3">
+        <div className="space-y-2.5 md:space-y-3">
             {items.map((item, index) => {
                 const isOpen = openIndex === index;
                 return (
                     <div
                         key={item.question}
-                        className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden transition-shadow hover:shadow-md"
+                        className={`relative overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+                            isOpen
+                                ? 'border-gold/50 shadow-[0_20px_36px_-20px_rgba(0,59,92,0.5)]'
+                                : 'border-navy/10 shadow-[0_6px_14px_-10px_rgba(0,59,92,0.4)] hover:border-navy/25 hover:shadow-[0_14px_24px_-16px_rgba(0,59,92,0.5)]'
+                        }`}
                     >
+                        <span
+                            aria-hidden
+                            className={`absolute inset-y-0 left-0 w-1 origin-top bg-gold transition-transform duration-300 ${isOpen ? 'scale-y-100' : 'scale-y-0'}`}
+                        />
                         <button
                             type="button"
                             onClick={() => setOpenIndex(isOpen ? null : index)}
-                            className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+                            className="w-full flex items-center justify-between gap-4 px-4 py-3.5 md:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
                             aria-expanded={isOpen}
                             aria-controls={`faq-panel-${uid}-${index}`}
                             id={`faq-trigger-${uid}-${index}`}
                         >
                             <span className="text-base md:text-lg font-bold text-navy">{item.question}</span>
-                            <ChevronDown
-                                className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
-                                    isOpen ? 'rotate-180 text-gold' : 'text-gray-400'
+                            <span
+                                aria-hidden
+                                className={`flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-lg transition-[transform,background-color] duration-300 ${
+                                    isOpen ? 'bg-gold text-navy' : 'bg-navy text-white'
                                 }`}
-                            />
+                            >
+                                <Plus className={`h-4 w-4 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+                            </span>
                         </button>
 
                         {/*
@@ -70,7 +81,7 @@ export default function Accordion({ items, defaultOpen = 0 }: AccordionProps) {
                                 opacity: isOpen ? 1 : 0,
                             }}
                         >
-                            <p className="px-5 md:px-6 pb-5 md:pb-6 text-neutral-slate leading-relaxed">
+                            <p className="px-4 md:px-6 pb-4 md:pb-6 text-neutral-slate leading-relaxed">
                                 {item.answer}
                             </p>
                         </div>

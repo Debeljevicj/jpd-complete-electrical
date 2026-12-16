@@ -220,12 +220,12 @@ export default function BlogPostPage({ params }: Props) {
         <article className="bg-white min-h-screen pb-20">
             <JsonLdBlocks items={[articleSchema, faqSchema, breadcrumbSchema]} />
             {/* Hero / Header */}
-            <div className="bg-navy text-white py-16 relative">
+            <div className="navy-depth py-16 relative">
                 <div className="container-custom relative z-10">
                     <Link href="/blog" className="inline-flex items-center gap-2 text-gold hover:text-white transition-colors mb-6 text-sm font-bold uppercase tracking-wide">
                         <ChevronLeft className="w-4 h-4" /> Back to Blog
                     </Link>
-                    <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-4xl leading-tight">
+                    <h1 className="display text-4xl md:text-6xl mb-6 max-w-4xl">
                         {post.title}
                     </h1>
                     <div className="flex items-center gap-6 text-sm text-gray-300">

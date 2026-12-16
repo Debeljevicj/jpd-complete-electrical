@@ -50,7 +50,7 @@ export default function FaqPage() {
             <JsonLdBlocks items={[faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
-            <section className="bg-navy text-white py-14 md:py-16">
+            <section className="navy-depth py-14 md:py-16">
                 <div className="container-custom">
                     <div className="max-w-3xl">
                         <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/20 mb-5">
@@ -59,7 +59,7 @@ export default function FaqPage() {
                                 {allFaqs.length} questions answered
                             </span>
                         </div>
-                        <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+                        <h1 className="display text-4xl md:text-6xl mb-4">
                             Electrician FAQs
                         </h1>
                         <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
@@ -86,12 +86,12 @@ export default function FaqPage() {
             {/* Jump links */}
             <section className="bg-white pt-10">
                 <div className="container-custom max-w-4xl">
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 phone:-mx-4 phone:flex-nowrap phone:overflow-x-auto phone:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {faqGroups.map((group) => (
                             <a
                                 key={group.title}
                                 href={`#${group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                                className="px-4 py-2 bg-neutral-offwhite rounded-full border border-gray-200 text-sm text-navy font-semibold hover:border-gold hover:text-gold transition-colors"
+                                className="chip shrink-0"
                             >
                                 {group.title}
                             </a>

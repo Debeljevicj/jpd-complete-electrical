@@ -48,7 +48,7 @@ test('every GA event also reaches Clarity, and the contact form is masked', () =
     const body = analytics.slice(analytics.indexOf('export function trackEvent'));
     assert.ok(body.indexOf('clarityEvent(name)') < body.indexOf("typeof window.gtag !== 'function'"),
         'Clarity gets the event even when GA has not loaded');
-    assert.match(read('app', 'contact', 'ContactContent.tsx'), /<form[^>]*data-clarity-mask="true"/);
+    assert.match(read('components', 'EnquiryForm.tsx'), /<form[\s\S]*?data-clarity-mask="true"/);
 });
 
 test('the privacy policy names Clarity, only when it is on', () => {

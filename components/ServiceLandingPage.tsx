@@ -7,6 +7,7 @@ import Accordion from './Accordion';
 import ServiceIcon from './ServiceIcon';
 import RecentJobs from './RecentJobs';
 import FeaturedJob from './FeaturedJob';
+import MoreOnPhone from './MoreOnPhone';
 import JobPhotoStrip from './JobPhotoStrip';
 import ClosingCTA from './ClosingCTA';
 import { serviceBySlug, type Service } from '@/data/services';
@@ -74,7 +75,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
             <JsonLdBlocks items={[serviceSchema, faqSchema, breadcrumbSchema]} />
 
             {/* Hero */}
-            <section className="bg-navy text-white py-16 md:py-20">
+            <section className="navy-depth py-10 md:py-20">
                 <div className="container-custom">
                     {/* Buttons above the intro on phones, below it from md up. Same
                         reason as the suburb hero: at 375px the intro left them at
@@ -83,12 +84,12 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                         below that, so the buttons stay where the comment above put them. */}
                     <div className={photo ? 'grid gap-10 lg:gap-12 items-center lg:grid-cols-[1.15fr_1fr]' : ''}>
                     <div className="max-w-3xl flex flex-col min-w-0">
-                        <div className="self-start inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/20 mb-5">
+                        <div className="phone:hidden self-start inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/20 mb-5">
                             <ServiceIcon name={icon} className="w-4 h-4 text-gold" />
                             <span className="text-xs font-semibold tracking-wide uppercase text-gold">{name}</span>
                         </div>
-                        <h1 className="text-3xl md:text-5xl font-bold mb-5 md:mb-4 leading-tight">{h1}</h1>
-                        <p className="order-last md:order-none text-lg md:text-xl text-gray-300 leading-relaxed mt-6 md:mt-0 md:mb-8">
+                        <h1 className="display text-4xl md:text-6xl mb-5 md:mb-4">{h1}</h1>
+                        <p className="order-last md:order-none text-base md:text-xl text-gray-300 leading-relaxed mt-6 md:mt-0 md:mb-8">
                             {intro}
                         </p>
                         <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4">
@@ -102,7 +103,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                             </a>
                             <Link
                                 href="/contact"
-                                className="btn btn-outline border-white text-white hover:bg-white hover:text-navy text-sm sm:text-base md:text-lg px-3 sm:px-6 md:px-8 py-3"
+                                className="btn btn-glass text-sm sm:text-base md:text-lg px-3 sm:px-6 md:px-8 py-3"
                             >
                                 Get a Free Quote
                             </Link>
@@ -141,28 +142,31 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                 <Fragment key={section.heading}>
                     <section className={`section-padding ${sectionBg(index)}`}>
                         <div className="container-custom">
-                            <div className="max-w-3xl">
-                                <h2 className="text-2xl md:text-3xl font-bold text-navy mb-6 gold-underline">
+                            {/* Heading to the left of its copy from lg, so a run of these doesn't leave half the page empty. */}
+                            <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-6">
+                                <h2 className="display gold-underline self-start text-3xl text-navy md:text-4xl lg:sticky lg:top-28">
                                     {section.heading}
                                 </h2>
-                                {section.body.map((paragraph) => (
-                                    <p
-                                        key={paragraph.slice(0, 40)}
-                                        className="text-neutral-slate text-lg leading-relaxed mb-4"
-                                    >
-                                        {paragraph}
-                                    </p>
-                                ))}
+                                <div>
+                                <Copy paragraphs={section.body.slice(0, 1)} />
+                                {section.body.length > 1 && (
+                                    <MoreOnPhone>
+                                        <Copy paragraphs={section.body.slice(1)} />
+                                    </MoreOnPhone>
+                                )}
                                 {section.bullets && (
                                     <ul className="mt-6 space-y-3">
                                         {section.bullets.map((bullet) => (
-                                            <li key={bullet} className="flex items-start gap-3">
-                                                <Check className="w-5 h-5 text-gold shrink-0 mt-1" />
-                                                <span className="text-neutral-slate text-lg leading-relaxed">{bullet}</span>
+                                            <li key={bullet} className="card flex items-start gap-3 p-4 md:p-4 phone:rounded-none phone:border-0 phone:border-b phone:border-navy/10 phone:bg-transparent phone:px-0 phone:pb-3 phone:pt-0 phone:shadow-none">
+                                                <span className="mt-0.5 flex h-6 w-6 md:h-7 md:w-7 shrink-0 items-center justify-center rounded-full bg-navy">
+                                                    <Check className="h-4 w-4 text-gold" />
+                                                </span>
+                                                <span className="text-neutral-slate text-base md:text-lg leading-relaxed">{bullet}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 )}
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -216,7 +220,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                         <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">
                             Where We Do This Work
                         </h2>
-                        <p className="text-neutral-slate text-lg leading-relaxed">
+                        <p className="text-neutral-slate text-base md:text-lg leading-relaxed">
                             We service all of Adelaide. Being based in Wynn Vale, these are the suburbs we're in most
                             often and where we can usually get to you fastest. Pick yours for local detail, and if you
                             are somewhere else in the metro area, just call and ask.
@@ -227,9 +231,9 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                             <Link
                                 key={s.slug}
                                 href={`/${s.slug}`}
-                                className="px-4 py-2 bg-neutral-offwhite rounded-full border border-gray-200 text-sm text-navy font-semibold hover:border-gold hover:text-gold transition-colors"
+                                className="chip"
                             >
-                                {name} {s.name}
+                                <span className="phone:hidden">{name}&nbsp;</span>{s.name}
                             </Link>
                         ))}
                     </div>
@@ -261,7 +265,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                                     <Link
                                         key={relatedSlug}
                                         href={`/${relatedSlug}`}
-                                        className="card group hover:border-gold hover:shadow-md transition-all"
+                                        className="card group hover:border-gold hover:shadow-md transition-all phone:p-4"
                                     >
                                         <div className="w-11 h-11 rounded-lg bg-navy flex items-center justify-center mb-3 group-hover:bg-gold transition-colors">
                                             <ServiceIcon
@@ -272,7 +276,7 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
                                         <h3 className="font-bold text-navy mb-1 group-hover:text-gold transition-colors">
                                             {relatedService.name}
                                         </h3>
-                                        <p className="text-sm text-neutral-slate leading-snug mb-3">
+                                        <p className="phone:hidden text-sm text-neutral-slate leading-snug mb-3">
                                             {relatedService.blurb}
                                         </p>
                                         <span className="inline-flex items-center gap-1 text-sm font-bold text-navy group-hover:text-gold">
@@ -308,6 +312,18 @@ export default function ServiceLandingPage({ service }: { service: Service }) {
             />
 
             <ClosingCTA />
+        </>
+    );
+}
+
+function Copy({ paragraphs }: { paragraphs: string[] }) {
+    return (
+        <>
+            {paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)} className="mb-4 text-base leading-relaxed text-neutral-slate md:text-lg">
+                    {paragraph}
+                </p>
+            ))}
         </>
     );
 }

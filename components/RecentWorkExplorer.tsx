@@ -61,7 +61,7 @@ export default function RecentWorkExplorer({ jobs, categories, mapped }: RecentW
         }`;
 
     return (
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
             <div>
                 <div className="lg:sticky lg:top-32">
                     <SuburbMap
@@ -99,12 +99,14 @@ export default function RecentWorkExplorer({ jobs, categories, mapped }: RecentW
                 </div>
             </div>
 
-            <div>
-                <p className="eyebrow mb-5">Lit where they happened</p>
+            {/* Below lg: the heading and filters, then the map, then the jobs. */}
+            <div className="contents lg:block">
+                <div className="order-first lg:order-none">
+                <p className="eyebrow mb-5 phone:hidden">Lit where they happened</p>
                 <h1 className="display text-5xl text-navy md:text-7xl">Recent work</h1>
-                <p className="mt-5 max-w-lg text-base leading-relaxed text-neutral-slate">
+                <p className="mt-3 md:mt-5 max-w-lg text-base leading-relaxed text-neutral-slate">
                     {jobs.length} real jobs from around Adelaide, written up with photos of what was there before and what it looked
-                    like when we left. Pick the kind of work you are after.
+                    like when we left.<span className="phone:hidden"> Pick the kind of work you are after.</span>
                 </p>
 
                 <div className="-mx-4 mt-7 overflow-x-auto px-4 sm:mx-0 sm:px-0">
@@ -126,7 +128,10 @@ export default function RecentWorkExplorer({ jobs, categories, mapped }: RecentW
                     </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                </div>
+
+                <div>
+                <div className="lg:mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
                     <h2 className="font-heading text-xl font-semibold text-navy" aria-live="polite">
                         {heading}
                     </h2>
@@ -184,6 +189,7 @@ export default function RecentWorkExplorer({ jobs, categories, mapped }: RecentW
                         </li>
                     ))}
                 </ul>
+                </div>
             </div>
         </div>
     );

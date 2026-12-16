@@ -30,7 +30,7 @@ export default function JobPhotoStrip({
         <section className={`section-padding ${className}`}>
             <div className="container-custom">
                 <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4 gold-underline">{heading}</h2>
-                <p className="text-neutral-slate text-lg mb-8 max-w-3xl">
+                <p className="text-neutral-slate text-base md:text-lg mb-8 max-w-3xl">
                     Taken on our own jobs around Adelaide. Tap a photo to read what the work involved.
                 </p>
 

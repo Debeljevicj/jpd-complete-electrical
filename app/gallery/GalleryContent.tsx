@@ -56,7 +56,7 @@ export default function GalleryContent({ photos, kinds, jobCount }: GalleryConte
     return (
         <>
             {/* Hero */}
-            <section className="bg-navy text-white py-14 md:py-20">
+            <section className="navy-depth py-14 md:py-20">
                 <div className="container-custom">
                     <p className="eyebrow eyebrow-on-dark mb-5">Gallery</p>
                     <h1 className="display text-5xl md:text-7xl">Our Work</h1>
@@ -70,7 +70,7 @@ export default function GalleryContent({ photos, kinds, jobCount }: GalleryConte
             {/* Gallery */}
             <section className="bg-white py-10 md:py-16">
                 <div className="container-custom">
-                    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                    <div className="-mx-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-4 sm:mx-0 sm:px-0">
                         <div className="flex gap-2.5" role="group" aria-label="Filter by kind of work">
                             {['All', ...kinds].map((name) => (
                                 <button
@@ -81,9 +81,7 @@ export default function GalleryContent({ photos, kinds, jobCount }: GalleryConte
                                         setKind(name);
                                         setLimit(PAGE);
                                     }}
-                                    className={`whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                                        kind === name ? 'bg-navy text-white' : 'bg-neutral-offwhite text-neutral-slate hover:bg-gold hover:text-navy'
-                                    }`}
+                                    className={`chip whitespace-nowrap ${kind === name ? 'chip-on' : ''}`}
                                 >
                                     {name}
                                 </button>
@@ -183,7 +181,7 @@ export default function GalleryContent({ photos, kinds, jobCount }: GalleryConte
                         href="https://www.instagram.com/jpdcompleteelectrical/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-outline border-navy text-navy hover:bg-navy hover:text-white gap-2"
+                        className="btn btn-outline gap-2"
                     >
                         <Instagram className="w-5 h-5" />
                         @jpdcompleteelectrical

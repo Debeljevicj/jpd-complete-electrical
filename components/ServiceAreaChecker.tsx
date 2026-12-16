@@ -1,4 +1,5 @@
 import { Phone } from 'lucide-react';
+import MoreOnPhone from '@/components/MoreOnPhone';
 
 const serviceAreas: Record<string, string[]> = {
     'Adelaide CBD & Inner': ['Adelaide CBD', 'North Adelaide', 'Prospect', 'Unley', 'Norwood', 'Thebarton', 'Kensington', 'Parkside', 'Goodwood'],
@@ -23,6 +24,7 @@ export default function ServiceAreaChecker() {
                             We service all of Adelaide and the surrounding suburbs listed below.
                         </p>
 
+                        <MoreOnPhone label="See the suburbs">
                         <div className="space-y-5 mb-8">
                             {Object.entries(serviceAreas).map(([region, suburbs]) => (
                                 <div key={region}>
@@ -40,6 +42,7 @@ export default function ServiceAreaChecker() {
                                 </div>
                             ))}
                         </div>
+                        </MoreOnPhone>
 
                         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
                             <p className="text-neutral-slate mb-4">

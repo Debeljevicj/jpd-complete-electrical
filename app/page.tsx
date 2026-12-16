@@ -1,119 +1,39 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import ServiceCard from '@/components/ServiceCard';
 import FAQ from '@/components/FAQ';
 import Reveal from '@/components/Reveal';
 import ServiceIcon from '@/components/ServiceIcon';
 import ReviewsCarousel from '@/components/ReviewsCarousel';
+import JobsCarousel from '@/components/JobsCarousel';
 import WhereWeWork from '@/components/WhereWeWork';
 import ClosingCTA from '@/components/ClosingCTA';
 import { workCategories, jobsForCategory, homeJobs } from '@/lib/recent-work';
 import { suburbs } from '@/data/suburbs';
 import { reviews } from '@/lib/reviews';
-import TrustBar from '@/components/TrustBar';
-import { ArrowRight, Zap, UserPlus } from 'lucide-react';
+import HomeHero from '@/components/HomeHero';
+import { ArrowRight, Camera, Star } from 'lucide-react';
 
 const suburbHrefs = Object.fromEntries(suburbs.map((s) => [s.name, `/${s.slug}/`]));
 
 export default function Home() {
     return (
-        <>
-            {/* Hero Section */}
-            <section className="relative bg-navy min-h-[560px] md:min-h-[90vh] flex items-center overflow-hidden group">
-                {/* Background Image with Parallax & Blending */}
-                <div className="absolute inset-0 z-0">
-                    <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/3 lg:w-1/2">
-                        <Image
-                            src="/images/justin_portrait_new.webp"
-                            alt="Justin - JPD Complete Electrical Owner"
-                            fill
-                            className="object-cover object-center"
-                            priority
-                            quality={100}
-                            style={{
-                                objectPosition: 'center top',
-                                maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)',
-                                WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)'
-                            }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent md:hidden" />
-                    </div>
-                </div>
-
-                {/* The vertical padding stays on at every width. It used to be
-                    md:py-0, on the assumption that min-h-[90vh] would always be
-                    taller than the hero content and `items-center` would do the
-                    spacing -- which is true on a desktop monitor and false on a
-                    laptop. The content column measures ~814px, so below roughly
-                    904px of viewport height 90vh is the smaller of the two, the
-                    section shrinks to exactly its content, and centring has no
-                    slack left to give: the badge ends up flush against the
-                    header with no gap at all. Reported from a MacBook, where
-                    the browser's own chrome leaves ~826px. */}
-                <div className="container-custom relative z-10 grid lg:grid-cols-2 gap-12 items-center py-8">
-                    <div
-                        className="text-white space-y-3 md:space-y-6 animate-slide-up bg-navy/85 backdrop-blur-md rounded-2xl p-5 shadow-2xl border border-white/10 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:shadow-none md:border-0"
-                    >
-                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/20 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                            <span className="w-2 h-2 bg-gold rounded-full animate-pulse flex-shrink-0" />
-                            <span className="text-xs md:text-sm font-semibold tracking-wide uppercase text-gold">Adelaide's Trusted, Licensed Electrician</span>
-                        </div>
-
-                        <h1 className="text-3xl md:text-7xl font-bold leading-tight animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                            Reliable. Honest. Professional. <span className="text-gold">Electrical Work</span> You Can Trust.
-                        </h1>
-
-                        <p className="hidden md:block text-xl text-gray-300 max-w-xl leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                            Adelaide's trusted electrician for builders, property managers, and homeowners.
-                            We show up, clean up, and keep our promises.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-1 md:pt-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                            <Link href="/contact" className="btn btn-gold text-base md:text-lg px-6 md:px-8 py-2.5 md:py-3 hover:scale-105 transition-transform">
-                                Get a Free Quote
-                            </Link>
-                            <a href="tel:0435006420" className="btn btn-outline border-white text-white hover:bg-white hover:text-navy text-base md:text-lg px-6 md:px-8 py-2.5 md:py-3 hover:scale-105 transition-transform">
-                                Call 0435 006 420
-                            </a>
-                        </div>
-
-                        <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs md:text-sm text-gray-300 animate-fade-in-up" style={{ animationDelay: '0.45s' }}>
-                            <Zap className="w-4 h-4 text-gold flex-shrink-0" />
-                            <span>Urgent issue? After-hours emergency callouts available by appointment.</span>
-                            <Link
-                                href="/card"
-                                className="inline-flex items-center gap-1.5 py-2 md:py-0 font-semibold text-gold underline underline-offset-4 decoration-gold/40 hover:decoration-gold hover:text-white transition-colors"
-                            >
-                                <UserPlus className="w-4 h-4 flex-shrink-0" />
-                                Save our number
-                            </Link>
-                        </p>
-
-                        <div className="pt-1 md:pt-8 flex items-center gap-4 md:gap-8 text-sm text-gray-200 md:text-gray-400 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                            <div className="flex items-center gap-2">
-                                <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center text-gold font-bold text-sm md:text-xl border border-white/20">
-                                    7+
-                                </div>
-                                <span className="font-medium text-white md:text-gray-400 text-xs md:text-base">Years<br />Experience</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center text-gold font-bold text-sm md:text-xl border border-white/20">
-                                    5★
-                                </div>
-                                <span className="font-medium text-white md:text-gray-400 text-xs md:text-base">Google<br />Rated</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Trust Bar */}
-            <TrustBar />
+        // The gold lines round the services panel run off the right edge on purpose.
+        <div className="overflow-x-clip">
+            <HomeHero />
 
             {/* Services Snapshot */}
-            <section className="bg-white py-12 md:py-20">
+            <section className="relative z-10 -mt-[72px] rounded-tr-[72px] bg-neutral-offwhite py-14 md:-mt-[130px] md:rounded-tr-[130px] md:py-24">
+                {/* This panel rises over the foot of the hero on the hero's own curve,
+                    turned the other way, with the gold lines following it round. */}
+                {[['border-gold', 9], ['border-gold/40', 20]].map(([line, gap]) => (
+                    <span
+                        key={line}
+                        aria-hidden
+                        className={`pointer-events-none absolute bottom-0 left-0 -z-10 rounded-tr-[82px] border-r-2 border-t-2 md:rounded-tr-[142px] ${line}`}
+                        style={{ top: -Number(gap), right: -Number(gap) }}
+                    />
+                ))}
                 <div className="container-custom">
-                    <p className="eyebrow mb-4">What we do</p>
                     <h2 className="display text-3xl text-navy md:text-5xl">Our Services</h2>
                     <p className="mb-8 mt-3 text-sm text-neutral-slate md:text-base">
                         Tap any of these to see real jobs we have done, with photos.
@@ -130,7 +50,6 @@ export default function Home() {
                                         icon={<ServiceIcon name={category.icon} className="w-8 h-8" />}
                                         title={category.name}
                                         description={category.blurb}
-                                        variant="residential"
                                         href={`/recent-work/${category.slug}`}
                                         linkLabel={jobCount > 0 ? `${jobCount} recent ${jobCount === 1 ? 'job' : 'jobs'}` : 'See the work'}
                                         compact
@@ -153,16 +72,15 @@ export default function Home() {
             </section>
 
             {/* Reviews: cards you can page through, two rows at a time. */}
-            <section className="bg-warm-50 py-12 md:py-20">
+            <section className="bg-white py-14 md:py-24">
                 <div className="container-custom">
-                    <p className="eyebrow mb-4">Reviews</p>
                     <h2 className="display text-3xl text-navy md:text-5xl">What Our Clients Say</h2>
                     <div className="mt-6 md:mt-10">
                         <ReviewsCarousel rows={2} />
                     </div>
                     <div className="mt-4 text-center md:mt-8">
                         <Link href="/reviews" className="pill pill-ghost-light">
-                            Read all {reviews.length} reviews
+                            <Star className="h-4 w-4 fill-gold text-gold" /> Read all {reviews.length} reviews <ArrowRight className="h-4 w-4 text-gold-dark" />
                         </Link>
                     </div>
                 </div>
@@ -170,55 +88,21 @@ export default function Home() {
 
             <WhereWeWork hrefs={suburbHrefs} />
 
-            {/* Recent jobs: the three most recent job write-ups, each one going to
-                the full article, so the section argues for the work with real jobs
-                instead of describing it. */}
-            <section className="bg-neutral-offwhite py-12 md:py-20">
+            {/* Recent jobs: hand-picked write-ups, each card going to the full article. */}
+            <section className="bg-neutral-offwhite py-14 md:py-24">
                 <div className="container-custom">
-                    <p className="eyebrow mb-4">Recent jobs</p>
                     <h2 className="display text-3xl text-navy md:text-5xl">Recent Jobs</h2>
                     <p className="mb-8 mt-3 max-w-2xl text-sm text-neutral-slate md:text-base">
                         A few of the jobs we have written up, with photos of what was there
-                        before and what it looked like when we left. There are plenty more where these came from.
+                        before and what it looked like when we left.<span className="phone:hidden"> There are plenty more where these came from.</span>
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {homeJobs(3).map((job, i) => (
-                            <Reveal key={job.slug} delay={i * 100} className="h-full">
-                                <Link
-                                    href={`/blog/${job.slug}`}
-                                    className="card overflow-hidden p-0 group flex flex-col h-full hover:shadow-lg transition-shadow"
-                                >
-                                    <div className="relative h-48 md:h-64 overflow-hidden">
-                                        <Image
-                                            src={job.image}
-                                            alt={job.title}
-                                            fill
-                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                            loading="lazy"
-                                            className="object-cover group-hover:scale-110 transition-transform duration-500"
-                                        />
-                                    </div>
-                                    <div className="p-6 flex flex-col flex-1">
-                                        <h3 className="text-xl font-bold text-navy mb-2 group-hover:text-gold transition-colors">
-                                            {job.title}
-                                        </h3>
-                                        <p className="text-neutral-slate text-sm leading-relaxed flex-1">
-                                            {job.excerpt}
-                                        </p>
-                                        <span className="inline-flex items-center gap-2 text-navy font-bold text-sm mt-4 group-hover:text-gold transition-colors">
-                                            Read the job <span className="text-lg">→</span>
-                                        </span>
-                                    </div>
-                                </Link>
-                            </Reveal>
-                        ))}
-                    </div>
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <Link href="/recent-work" className="pill pill-ghost-light">
-                            All recent work
+                    <JobsCarousel jobs={homeJobs()} />
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:justify-center">
+                        <Link href="/recent-work" className="pill pill-navy phone:px-3 phone:text-[15px]">
+                            All recent work <ArrowRight className="h-4 w-4 text-gold" />
                         </Link>
-                        <Link href="/gallery" className="pill pill-ghost-light">
-                            Photo gallery
+                        <Link href="/gallery" className="pill pill-ghost-light phone:px-3 phone:text-[15px]">
+                            <Camera className="h-4 w-4 text-gold-dark" /> Photo gallery
                         </Link>
                     </div>
                 </div>
@@ -227,6 +111,6 @@ export default function Home() {
             <FAQ />
 
             <ClosingCTA />
-        </>
+        </div>
     );
 }

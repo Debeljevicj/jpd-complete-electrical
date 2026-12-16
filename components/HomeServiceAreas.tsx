@@ -71,7 +71,7 @@ export default function HomeServiceAreas() {
                         <Link
                             key={suburb.slug}
                             href={`/${suburb.slug}`}
-                            className="px-4 py-2 bg-neutral-offwhite rounded-full border border-gray-200 text-sm text-navy font-semibold hover:border-gold hover:text-gold transition-colors"
+                            className="chip"
                         >
                             {suburb.name}
                         </Link>

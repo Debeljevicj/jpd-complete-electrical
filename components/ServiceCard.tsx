@@ -44,22 +44,22 @@ export default function ServiceCard({
     photo
 }: ServiceCardProps) {
     const variantStyles = {
-        default: "bg-white border-gray-100 hover:shadow-xl",
-        commercial: "bg-slate-50 border-slate-200 hover:shadow-lg hover:border-navy/30",
-        residential: "bg-warm-50 border-orange-100 hover:shadow-lg hover:border-gold/30"
+        default: '',
+        commercial: '',
+        residential: '',
     };
 
     const iconBgStyles = {
         default: "bg-navy group-hover:bg-gold",
-        commercial: "bg-slate-800 group-hover:bg-navy",
+        commercial: "bg-navy",
         residential: "bg-navy group-hover:bg-gold"
     };
 
     // The badge's ring matches the card so it reads as cut into the photo.
     const ringStyles = {
         default: 'ring-white',
-        commercial: 'ring-slate-50',
-        residential: 'ring-warm-50',
+        commercial: 'ring-white',
+        residential: 'ring-white',
     };
 
     const footer = href ? (
@@ -127,7 +127,7 @@ export default function ServiceCard({
         </>
     );
 
-    const shell = `card group transition-all duration-300 border ${variantStyles[variant]} flex flex-col h-full ${photo ? 'p-0 md:p-0 overflow-hidden' : 'p-3 md:p-6'}`;
+    const shell = `card group ${variantStyles[variant]} flex flex-col h-full ${photo ? 'p-0 md:p-0 overflow-hidden' : 'p-3 md:p-6'}`;
 
     if (href) {
         return (

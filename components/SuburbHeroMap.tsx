@@ -21,7 +21,7 @@ export default function SuburbHeroMap({ name, hrefs }: { name: string; hrefs: Re
 
     return (
         <div>
-            <SuburbMap title={`Map of Adelaide's north-eastern suburbs with ${name} highlighted`} selected={name} hrefs={others} />
+            <SuburbMap title={`Map of Adelaide's north-eastern suburbs with ${name} highlighted`} selected={name} hrefs={others} raised />
             <MapCredit className="mt-2 text-white/35" />
         </div>
     );

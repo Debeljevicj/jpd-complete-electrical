@@ -88,7 +88,7 @@ export default function CardPage() {
                         href={reviewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-3 md:gap-4 bg-gold border-2 border-gold-dark/30 rounded-2xl p-4 md:p-6 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-[0.97] active:shadow-md cursor-pointer"
+                        className="group flex items-center gap-3 md:gap-4 bg-gold rounded-2xl p-4 md:p-6 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-[0.97] active:shadow-md cursor-pointer"
                     >
                         <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-navy flex items-center justify-center flex-shrink-0">
                             <Star className="w-6 h-6 md:w-7 md:h-7 text-gold fill-gold" />
@@ -113,7 +113,7 @@ export default function CardPage() {
                     {/* Call Now / Emergency */}
                     <a
                         href={`tel:${contact.phoneE164}`}
-                        className="group flex items-center gap-3 md:gap-4 bg-navy border-2 border-navy-deep rounded-2xl p-4 md:p-6 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-[0.97] active:shadow-md cursor-pointer"
+                        className="group flex items-center gap-3 md:gap-4 navy-depth rounded-2xl p-4 md:p-6 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-[0.97] active:shadow-md cursor-pointer"
                     >
                         <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
                             <PhoneCall className="w-6 h-6 md:w-7 md:h-7 text-navy" />
